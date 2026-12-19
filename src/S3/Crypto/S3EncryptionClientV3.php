@@ -203,8 +203,6 @@ class S3EncryptionClientV3 extends AbstractCryptoClientV3
      * - @InstructionFileSuffix: (string|null) Suffix used when writing to an
      *   instruction file if using an InstructionFileMetadataHandler.
      *
-     * @return PromiseInterface
-     *
      * @throws \InvalidArgumentException Thrown when arguments above are not
      *                                   passed or are passed incorrectly.
      */
@@ -421,8 +419,6 @@ class S3EncryptionClientV3 extends AbstractCryptoClientV3
      *   KMS materials for any KMS key ID, instead of needing the KMS key ID to
      *   be specified and provided to the decrypt operation. Ignored for non-KMS
      *   materials providers. Defaults to false.
-     *
-     * @return PromiseInterface
      *
      * @throws \InvalidArgumentException Thrown when required arguments are not
      *                                   passed or are passed incorrectly.
