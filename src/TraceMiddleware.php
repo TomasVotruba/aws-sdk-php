@@ -180,7 +180,7 @@ class TraceMiddleware
         ];
     }
 
-    private function requestArray($request = null, ?string $opName = null)
+    private function requestArray($request = null, ?string $opName = null): array
     {
         return !$request instanceof RequestInterface
             ? []
@@ -207,7 +207,8 @@ class TraceMiddleware
     private function responseArray(
         ?ResponseInterface $response = null,
         ?string $opName = null
-    ) {
+    ): array
+    {
         return !$response ? [] : [
             'instance'   => spl_object_id($response),
             'statusCode' => $response->getStatusCode(),
