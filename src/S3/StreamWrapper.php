@@ -325,7 +325,7 @@ class StreamWrapper
         }, $flags);
     }
 
-    private function statDirectory($parts, $path, $flags)
+    private function statDirectory(array $parts, $path, $flags)
     {
         // Stat "directories": buckets, or "s3://"
         $method = self::$useV2Existence ? 'doesBucketExistV2' : 'doesBucketExist';

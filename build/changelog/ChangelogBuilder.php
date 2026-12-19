@@ -102,7 +102,7 @@ class ChangelogBuilder
         return implode(".", $tag);
     }
 
-    private function createChangelogJson($changelog, string $tag): void
+    private function createChangelogJson(array $changelog, string $tag): void
     {
         if (!preg_match('/^\d+\.\d+\.\d+$/', $tag)) {
             throw new \InvalidArgumentException('Invalid tag value.');
@@ -135,7 +135,7 @@ class ChangelogBuilder
         }
     }
 
-    private function generateChangelogString($changelog): string
+    private function generateChangelogString(array $changelog): string
     {
         usort($changelog, function ($a, $b): int {
             return strcmp($a->category, $b->category);

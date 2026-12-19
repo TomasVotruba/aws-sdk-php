@@ -657,7 +657,7 @@ EOHTML;
         file_put_contents("{$this->outputDir}/js/searchIndex.js", $updatedIndex);
     }
 
-    private function utf8Encode($mixed): array|string
+    private function utf8Encode(array $mixed): array|string
     {
         if (is_array($mixed)) {
             return array_map([$this, 'utf8Encode'], $mixed);

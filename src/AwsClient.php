@@ -418,7 +418,7 @@ class AwsClient implements AwsClientInterface
         ];
     }
 
-    private function addEndpointParameterMiddleware($args): void
+    private function addEndpointParameterMiddleware(array $args): void
     {
         if (empty($args['disable_host_prefix_injection'])) {
             $list = $this->getHandlerList();
@@ -431,7 +431,7 @@ class AwsClient implements AwsClientInterface
         }
     }
 
-    private function addEndpointDiscoveryMiddleware($config, $args): void
+    private function addEndpointDiscoveryMiddleware($config, array $args): void
     {
         $list = $this->getHandlerList();
 
@@ -762,7 +762,7 @@ class AwsClient implements AwsClientInterface
      *
      * @return array
      */
-    private function setClientContextParams($args): array
+    private function setClientContextParams(array $args): array
     {
         $api = $this->getApi();
         $resolvedParams = [];
@@ -779,7 +779,7 @@ class AwsClient implements AwsClientInterface
     /**
      * Retrieves and sets default values used for endpoint resolution.
      */
-    private function setClientBuiltIns($args, $resolvedConfig): void
+    private function setClientBuiltIns(array $args, $resolvedConfig): void
     {
         $builtIns = [];
         $config = $resolvedConfig['config'];

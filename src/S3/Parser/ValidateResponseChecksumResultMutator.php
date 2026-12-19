@@ -233,7 +233,7 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
      * @return string
      */
     private function chooseChecksumHeaderToValidate(
-        $checksumPriority,
+        array $checksumPriority,
         ResponseInterface $response
     ): ?string
     {
