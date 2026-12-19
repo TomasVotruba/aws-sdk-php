@@ -736,7 +736,7 @@ class StreamWrapper
         return $this->getBucketKey($path) + $params;
     }
 
-    private function openReadStream()
+    private function openReadStream(): bool
     {
         $client = $this->getClient();
         $command = $client->getCommand('GetObject', $this->getOptions(true));
@@ -753,7 +753,7 @@ class StreamWrapper
         return true;
     }
 
-    private function openWriteStream()
+    private function openWriteStream(): bool
     {
         $this->body = new Stream(fopen('php://temp', 'r+'));
         return true;

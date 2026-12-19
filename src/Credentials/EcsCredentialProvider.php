@@ -282,7 +282,7 @@ class EcsCredentialProvider
      *
      * @return bool
      */
-    private function isCompatibleUri($uri)
+    private function isCompatibleUri($uri): bool
     {
         $parsed = parse_url($uri);
 
