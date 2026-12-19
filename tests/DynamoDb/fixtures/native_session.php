@@ -127,7 +127,7 @@ if ($connectionType === 'custom') {
             return $this->inner->delete($id);
         }
 
-        public function deleteExpired()
+        public function deleteExpired(): void
         {
             $this->inner->deleteExpired();
         }

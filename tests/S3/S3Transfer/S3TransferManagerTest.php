@@ -1046,7 +1046,7 @@ EOF
     /**
      * @return void
      */
-    public function testUploadDirectoryFailsOnCircularSymbolicLinkTraversal() {
+    public function testUploadDirectoryFailsOnCircularSymbolicLinkTraversal(): void {
         $parentDirectory = $this->tempDir . DIRECTORY_SEPARATOR . "upload-directory-test";
         $linkToParent = $parentDirectory . DIRECTORY_SEPARATOR . "link_to_parent";
 
@@ -3262,7 +3262,7 @@ EOF
         ?array $sourceStructure,
         array $expectations,
         array $outcomes
-    ) {
+    ): void {
         $testsToSkip = [
             "Test upload directory - S3 directory bucket" => true,
             "Test upload directory - Linux case sensitivity (distinct files)" => php_uname('s') !== 'Linux',
@@ -3429,7 +3429,7 @@ EOF
         array $expectations,
         array $expectedFiles,
         array $outcomes
-    ) {
+    ): void {
         $testsToSkip = [
             "Test download directory - S3 directory bucket" => true,
             "Test download directory - Windows happy case" => php_uname('s') !== "Windows",
