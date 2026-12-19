@@ -19,7 +19,7 @@ class AbstractUploaderTest extends TestCase
 {
     use UsesServiceTrait;
 
-    private function getUploaderWithState($status, array $results = [], $source = null)
+    private function getUploaderWithState($status, array $results = [], $source = null): TestUploader
     {
         $state = new UploadState(['Bucket' => 'foo', 'Key' => 'bar']);
         $state->setPartSize(2);

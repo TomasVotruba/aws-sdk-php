@@ -490,7 +490,8 @@ class TraceMiddleware
         StreamInterface $body,
         ?string $opName,
         string $direction
-    ) {
+    ): string
+    {
         if ($this->operationHasSensitive($opName, $direction)) {
             $size = $body->getSize();
             return '[REDACTED body, size=' . ($size ?? 'unknown') . ']';

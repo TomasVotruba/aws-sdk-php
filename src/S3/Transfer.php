@@ -282,7 +282,7 @@ class Transfer implements PromisorInterface
         return false;
     }
 
-    private function createDownloadPromise()
+    private function createDownloadPromise(): PromiseInterface
     {
         $parts = $this->getS3Args($this->sourceMetadata['path']);
         $prefix = "s3://{$parts['Bucket']}/"
@@ -327,7 +327,7 @@ class Transfer implements PromisorInterface
         ]))->promise();
     }
 
-    private function createUploadPromise()
+    private function createUploadPromise(): PromiseInterface
     {
         // Map each file into a promise that performs the actual transfer.
         $files = \Aws\map($this->getUploadsIterator(), function ($file) {
@@ -390,7 +390,7 @@ class Transfer implements PromisorInterface
         return $this->client->executeAsync($command);
     }
 
-    private function uploadMultipart($filename)
+    private function uploadMultipart($filename): PromiseInterface
     {
         $args = $this->s3Args;
         $args['Key'] = $this->createS3Key($filename);

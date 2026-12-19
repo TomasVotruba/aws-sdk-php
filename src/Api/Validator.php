@@ -291,7 +291,7 @@ class Validator
         return true;
     }
 
-    private function checkDocumentType($value)
+    private function checkDocumentType($value): bool
     {
         // To allow objects like value, which
         // can be used within a member which type is `Document`

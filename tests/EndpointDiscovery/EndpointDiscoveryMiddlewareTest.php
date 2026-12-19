@@ -825,7 +825,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
         }
     }
 
-    private function generateDescribeException(CommandInterface $cmd)
+    private function generateDescribeException(CommandInterface $cmd): PromiseInterface
     {
         return Promise\Create::rejectionFor(new AwsException(
            'Test describe endpoints exception',
@@ -833,7 +833,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
         ));
     }
 
-    private function generateGenericResult()
+    private function generateGenericResult(): PromiseInterface
     {
         return Promise\Create::promiseFor(new Result([]));
     }
@@ -865,7 +865,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
         ));
     }
 
-    private function generateMultiDescribeResults()
+    private function generateMultiDescribeResults(): PromiseInterface
     {
         return Promise\Create::promiseFor(new Result([
             'Endpoints' => [
@@ -881,7 +881,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
         ]));
     }
 
-    private function generateSingleDescribeResult()
+    private function generateSingleDescribeResult(): PromiseInterface
     {
         return Promise\Create::promiseFor(new Result([
             'Endpoints' => [
