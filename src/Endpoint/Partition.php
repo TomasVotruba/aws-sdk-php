@@ -123,7 +123,7 @@ final class Partition implements ArrayAccess, PartitionInterface
         return [];
     }
 
-    public function __invoke(array $args = [])
+    public function __invoke(array $args = []): array
     {
         $service = isset($args['service']) ? $args['service'] : '';
         $region = isset($args['region']) ? $args['region'] : '';
