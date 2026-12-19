@@ -142,7 +142,7 @@ class ApiCallMonitoringMiddleware extends AbstractMonitoringMiddleware
         return null;
     }
 
-    private static function getMaxRetriesExceeded($klass)
+    private static function getMaxRetriesExceeded($klass): int
     {
         if ($klass instanceof AwsException && $klass->isMaxRetriesExceeded()) {
             return 1;
