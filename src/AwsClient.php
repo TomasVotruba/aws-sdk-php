@@ -762,7 +762,7 @@ class AwsClient implements AwsClientInterface
      *
      * @return array
      */
-    private function setClientContextParams($args)
+    private function setClientContextParams($args): array
     {
         $api = $this->getApi();
         $resolvedParams = [];

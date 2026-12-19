@@ -670,7 +670,7 @@ EOHTML;
         throw new \InvalidArgumentException('Expecting string or array, got ' . gettype($mixed));
     }
 
-    private function getServiceAutocompleteIndex(array $services)
+    private function getServiceAutocompleteIndex(array $services): array
     {
         $autoComplete = [];
 
@@ -695,7 +695,7 @@ EOHTML;
         return $autoComplete;
     }
 
-    private function getClassAutocompleteIndex(Broker $broker)
+    private function getClassAutocompleteIndex(Broker $broker): array
     {
         $methodsToSkip = $this->getMethodsToSkip();
 
@@ -740,7 +740,7 @@ EOHTML;
         return $autoComplete;
     }
 
-    private function getMethodsToSkip()
+    private function getMethodsToSkip(): array
     {
         $interfacesToSkip = [
             '\\ArrayAccess',

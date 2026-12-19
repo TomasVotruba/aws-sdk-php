@@ -382,7 +382,7 @@ class ClientSideMonitoringContext
         throw new \InvalidArgumentException('attemptResponse data does not contain required fields.');
     }
 
-    private function prepareTestCaseParams(array $case)
+    private function prepareTestCaseParams(array $case): array
     {
         $params = [];
         if (!empty($case['configuration']['region'])) {

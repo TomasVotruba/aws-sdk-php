@@ -189,7 +189,7 @@ class EcsCredentialProvider
      *
      * @return array|array[]|string[]
      */
-    private function getHeadersForAuthToken()
+    private function getHeadersForAuthToken(): array
     {
         $authToken = self::getEcsAuthToken();
         $headers = [];

@@ -1387,7 +1387,7 @@ EOT;
      * @param array $args
      * @return array
      */
-    private static function getEndpointProviderOptions(array $args)
+    private static function getEndpointProviderOptions(array $args): array
     {
         $options = [];
         $optionKeys = [

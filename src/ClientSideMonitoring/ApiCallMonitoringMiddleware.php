@@ -108,7 +108,7 @@ class ApiCallMonitoringMiddleware extends AbstractMonitoringMiddleware
         return $attemptCount;
     }
 
-    private static function getFinalAttemptData($klass)
+    private static function getFinalAttemptData($klass): array
     {
         $data = [];
         if ($klass instanceof MonitoringEventsInterface) {

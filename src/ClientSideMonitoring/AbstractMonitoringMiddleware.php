@@ -134,7 +134,8 @@ abstract class AbstractMonitoringMiddleware
     private function getNewEvent(
         CommandInterface $cmd,
         RequestInterface $request
-    ) {
+    ): array
+    {
         $event = [
             'Api' => $cmd->getName(),
             'ClientId' => $this->getClientId(),

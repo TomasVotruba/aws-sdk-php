@@ -252,7 +252,7 @@ class EndpointDiscoveryMiddleware
         return $command;
     }
 
-    private function getIdentifiers(array $operation)
+    private function getIdentifiers(array $operation): array
     {
         $inputShape = $this->service->getShapeMap()
             ->resolve($operation['input'])

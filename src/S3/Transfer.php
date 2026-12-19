@@ -198,7 +198,7 @@ class Transfer implements PromisorInterface
         $this->promise()->wait();
     }
 
-    private function prepareTarget($targetPath)
+    private function prepareTarget($targetPath): array
     {
         $target = [
             'path'   => $this->normalizePath($targetPath),
@@ -219,7 +219,7 @@ class Transfer implements PromisorInterface
      *
      * @return array
      */
-    private function getS3Args($path)
+    private function getS3Args($path): array
     {
         $parts = explode('/', str_replace('s3://', '', $path), 2);
         $args = ['Bucket' => $parts[0]];

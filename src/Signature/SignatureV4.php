@@ -178,7 +178,7 @@ class SignatureV4 implements SignatureInterface
      * @param array $headers
      * @return array
      */
-    private function getPresignHeaders(array $headers)
+    private function getPresignHeaders(array $headers): array
     {
         $presignHeaders = [];
         $blacklist = $this->getHeaderBlacklist();
@@ -570,7 +570,7 @@ class SignatureV4 implements SignatureInterface
         ]);
     }
 
-    private function removeIllegalV4aHeaders(&$request)
+    private function removeIllegalV4aHeaders(&$request): array
     {
         static $illegalV4aHeaders = [
             self::AMZ_CONTENT_SHA256_HEADER,

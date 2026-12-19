@@ -618,7 +618,7 @@ class StreamWrapper
      * Validates the provided stream arguments for fopen and returns an array
      * of errors.
      */
-    private function validate($path, $mode)
+    private function validate($path, $mode): array
     {
         $errors = [];
 

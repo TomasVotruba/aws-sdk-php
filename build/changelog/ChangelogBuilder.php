@@ -45,7 +45,7 @@ class ChangelogBuilder
         return $this->newServiceFlag;
     }
 
-    private function readChangelog()
+    private function readChangelog(): array
     {
         $releaseDir = $this->baseDir . '.changes/nextrelease/';
         $changelogEntries = [];
