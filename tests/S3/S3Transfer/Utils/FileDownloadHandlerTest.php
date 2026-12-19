@@ -210,10 +210,10 @@ final class FileDownloadHandlerTest extends TestCase
     {
         return [
             'crc32' => [
-                'checksum_algorithm' => 'crc32b',
+                'checksumAlgorithm' => 'crc32b',
             ],
             'sha256' => [
-                'checksum_algorithm' => 'sha256',
+                'checksumAlgorithm' => 'sha256',
             ]
         ];
     }

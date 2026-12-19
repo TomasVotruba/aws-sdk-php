@@ -63,7 +63,7 @@ final class SingleProgressTrackerTest extends TestCase
     {
         return [
             'initialization_1' => [
-                'progress_bar' => new ConsoleProgressBar(),
+                'progressBar' => new ConsoleProgressBar(),
                 'output' => STDOUT,
                 'clear' => true,
                 'snapshot' => new TransferProgressSnapshot(
@@ -73,7 +73,7 @@ final class SingleProgressTrackerTest extends TestCase
                 ),
             ],
             'initialization_2' => [
-                'progress_bar' => new ConsoleProgressBar(),
+                'progressBar' => new ConsoleProgressBar(),
                 'output' => fopen('php://temp', 'w'),
                 'clear' => true,
                 'snapshot' => new TransferProgressSnapshot(
@@ -136,11 +136,11 @@ final class SingleProgressTrackerTest extends TestCase
     {
         return [
             'progress_rendering_1_transfer_initiated' => [
-                'progress_bar' => new ConsoleProgressBar(
+                'progressBar' => new ConsoleProgressBar(
                     progressBarWidth: 20,
                     progressBarFormat: new PlainProgressBarFormat()
                 ),
-                'event_invoker' => function (singleProgressTracker $progressTracker): void
+                'eventInvoker' => function (singleProgressTracker $progressTracker): void
                 {
                     $progressTracker->transferInitiated([
                         AbstractTransferListener::REQUEST_ARGS_KEY => [],
@@ -151,7 +151,7 @@ final class SingleProgressTrackerTest extends TestCase
                         )
                     ]);
                 },
-                'expected_outputs' => [
+                'expectedOutputs' => [
                     'identifier' => 'Foo',
                     'transferred_bytes' => 0,
                     'total_bytes' => 1024,
@@ -162,11 +162,11 @@ final class SingleProgressTrackerTest extends TestCase
                 ],
             ],
             'progress_rendering_2_transfer_progress' => [
-                'progress_bar' => new ConsoleProgressBar(
+                'progressBar' => new ConsoleProgressBar(
                     progressBarWidth: 20,
                     progressBarFormat: new PlainProgressBarFormat()
                 ),
-                'event_invoker' => function (singleProgressTracker $progressTracker): void
+                'eventInvoker' => function (singleProgressTracker $progressTracker): void
                 {
                     $progressTracker->transferInitiated([
                         AbstractTransferListener::REQUEST_ARGS_KEY => [],
@@ -185,7 +185,7 @@ final class SingleProgressTrackerTest extends TestCase
                         )
                     ]);
                 },
-                'expected_outputs' => [
+                'expectedOutputs' => [
                     'identifier' => 'Foo',
                     'transferred_bytes' => 256,
                     'total_bytes' => 1024,
@@ -198,11 +198,11 @@ final class SingleProgressTrackerTest extends TestCase
                 ],
             ],
             'progress_rendering_3_transfer_force_completion_when_total_bytes_zero' => [
-                'progress_bar' => new ConsoleProgressBar(
+                'progressBar' => new ConsoleProgressBar(
                     progressBarWidth: 20,
                     progressBarFormat: new PlainProgressBarFormat()
                 ),
-                'event_invoker' => function (singleProgressTracker $progressTracker): void
+                'eventInvoker' => function (singleProgressTracker $progressTracker): void
                 {
                     $progressTracker->transferInitiated([
                         AbstractTransferListener::REQUEST_ARGS_KEY => [],
@@ -229,7 +229,7 @@ final class SingleProgressTrackerTest extends TestCase
                         )
                     ]);
                 },
-                'expected_outputs' => [
+                'expectedOutputs' => [
                     'identifier' => 'Foo',
                     'transferred_bytes' => 2048,
                     'total_bytes' => 0,
@@ -244,11 +244,11 @@ final class SingleProgressTrackerTest extends TestCase
                 ],
             ],
             'progress_rendering_4_transfer_fail_with_colored_transfer_format' => [
-                'progress_bar' => new ConsoleProgressBar(
+                'progressBar' => new ConsoleProgressBar(
                     progressBarWidth: 20,
                     progressBarFormat: new ColoredTransferProgressBarFormat()
                 ),
-                'event_invoker' => function (singleProgressTracker $progressTracker): void
+                'eventInvoker' => function (singleProgressTracker $progressTracker): void
                 {
                     $progressTracker->transferInitiated([
                         AbstractTransferListener::REQUEST_ARGS_KEY => [],
@@ -276,7 +276,7 @@ final class SingleProgressTrackerTest extends TestCase
                         'reason' => "Error transferring!"
                     ]);
                 },
-                'expected_outputs' => [
+                'expectedOutputs' => [
                     'identifier' => 'Foo',
                     'transferred_bytes' => 512,
                     'total_bytes' => 1024,
