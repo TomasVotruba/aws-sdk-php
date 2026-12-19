@@ -281,7 +281,7 @@ class StreamWrapper
      *
      * @param $path
      */
-    private function initProtocol($path)
+    private function initProtocol($path): void
     {
         $parts = explode('://', $path, 2);
         $this->protocol = $parts[0] ?: 's3';
@@ -994,7 +994,7 @@ class StreamWrapper
      *
      * @param string $key S3 path (s3://bucket/key).
      */
-    private function clearCacheKey($key)
+    private function clearCacheKey($key): void
     {
         clearstatcache(true, $key);
         $this->getCacheStorage()->remove($key);

@@ -340,7 +340,7 @@ class HandlerList implements \Countable
      * @param callable $middleware
      * @param          $before
      */
-    private function splice($findName, $withName, callable $middleware, $before)
+    private function splice($findName, $withName, callable $middleware, $before): void
     {
         if (!isset($this->named[$findName])) {
             throw new \InvalidArgumentException("$findName not found");
@@ -390,7 +390,7 @@ class HandlerList implements \Countable
     /**
      * Sort the middleware, and interpose if needed in the sorted list.
      */
-    private function sortMiddleware()
+    private function sortMiddleware(): void
     {
         $this->sorted = [];
 
@@ -413,7 +413,7 @@ class HandlerList implements \Countable
         }
     }
 
-    private function removeByName($name)
+    private function removeByName($name): void
     {
         if (!isset($this->named[$name])) {
             return;
@@ -431,7 +431,7 @@ class HandlerList implements \Countable
         );
     }
 
-    private function removeByInstance(callable $fn)
+    private function removeByInstance(callable $fn): void
     {
         foreach ($this->steps as $k => $step) {
             foreach ($step as $j => $tuple) {
@@ -452,7 +452,7 @@ class HandlerList implements \Countable
      * @param callable $middleware Middleware function to add.
      * @param bool     $prepend    Prepend instead of append.
      */
-    private function add($step, $name, callable $middleware, $prepend = false)
+    private function add($step, $name, callable $middleware, $prepend = false): void
     {
         $this->sorted = null;
 

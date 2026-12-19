@@ -65,7 +65,7 @@ trait EndpointRegionHelperTrait
         return false;
     }
 
-    private function validateFipsConfigurations(ArnInterface $arn)
+    private function validateFipsConfigurations(ArnInterface $arn): void
     {
         $useFipsEndpoint = !empty($this->config['use_fips_endpoint']);
         if ($arn instanceof OutpostsArnInterface) {
@@ -85,7 +85,7 @@ trait EndpointRegionHelperTrait
         }
     }
 
-    private function validateMatchingRegion(ArnInterface $arn)
+    private function validateMatchingRegion(ArnInterface $arn): void
     {
         if (!($this->isMatchingSigningRegion(
             $arn->getRegion(),

@@ -256,7 +256,7 @@ class ClientSideMonitoringContext
         }
     }
 
-    private function clearAndSetEnv($env)
+    private function clearAndSetEnv($env): void
     {
         putenv(ConfigurationProvider::ENV_ENABLED . '=');
         putenv(ConfigurationProvider::ENV_PORT . '=');
@@ -268,7 +268,7 @@ class ClientSideMonitoringContext
         }
     }
 
-    private function compareMonitoringEvents($expected, $actual)
+    private function compareMonitoringEvents($expected, $actual): void
     {
         Assert::assertSame(count($expected), count($actual));
         foreach ($expected as $index => $expectedEvent) {
@@ -394,7 +394,7 @@ class ClientSideMonitoringContext
         return $params;
     }
 
-    private function sendSocketShutdownMessage()
+    private function sendSocketShutdownMessage(): void
     {
         $socket = socket_create(AF_INET, SOCK_DGRAM, SOL_UDP);
         socket_clear_error($socket);
@@ -411,7 +411,7 @@ class ClientSideMonitoringContext
         socket_close($socket);
     }
 
-    private function startUdpServer()
+    private function startUdpServer(): void
     {
         set_time_limit(60);
         $localPort = 0;
@@ -432,7 +432,7 @@ class ClientSideMonitoringContext
         }
     }
 
-    private function validateEventValue($expected, $actual)
+    private function validateEventValue($expected, $actual): void
     {
         switch ($expected) {
             case "ANY_INT":

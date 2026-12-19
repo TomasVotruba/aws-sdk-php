@@ -60,7 +60,8 @@ class XmlBody
         $name,
         $value,
         XMLWriter $xml
-    ) {
+    ): void
+    {
         switch ($plan->type) {
             case XmlShapeType::STRUCTURE:
                 $this->startElementPlan($plan, $name, $xml);
@@ -287,7 +288,7 @@ class XmlBody
     /**
      * Opens an element and writes the shape's precomputed namespace attribute.
      */
-    private function startElementPlan(XmlEncodePlan $plan, $name, XMLWriter $xml)
+    private function startElementPlan(XmlEncodePlan $plan, $name, XMLWriter $xml): void
     {
         $xml->startElement($name);
         if ($plan->namespace !== null) {
@@ -300,7 +301,8 @@ class XmlBody
         $key,
         $value,
         XMLWriter $xml
-    ) {
+    ): void
+    {
         $member = $plan->members[$key];
         $type = $member[XmlEncodePlan::M_TYPE];
         $name = $member[XmlEncodePlan::M_ELEMENT];
@@ -383,7 +385,8 @@ class XmlBody
         ?array $ns,
         ?string $timestampFormat,
         XMLWriter $xml
-    ) {
+    ): void
+    {
         switch ($type) {
             case XmlShapeType::STRUCTURE:
             case XmlShapeType::LIST:
@@ -440,7 +443,8 @@ class XmlBody
         ?array $ns,
         bool $raw,
         XMLWriter $xml
-    ) {
+    ): void
+    {
         if ($ns === null) {
             $xml->writeElement($name, (string) $value);
             return;
@@ -458,7 +462,7 @@ class XmlBody
     /**
      * Opens a leaf element, writing its precomputed namespace attribute if any.
      */
-    private function openLeaf($name, ?array $ns, XMLWriter $xml)
+    private function openLeaf($name, ?array $ns, XMLWriter $xml): void
     {
         $xml->startElement($name);
         if ($ns !== null) {

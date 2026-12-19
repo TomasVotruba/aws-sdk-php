@@ -67,7 +67,7 @@ class Validator
         }
     }
 
-    private function dispatch(Shape $shape, $value)
+    private function dispatch(Shape $shape, $value): void
     {
         static $methods = [
             'structure' => 'check_structure',
@@ -228,7 +228,7 @@ class Validator
         }
     }
 
-    private function validateRange(Shape $shape, $length, $descriptor)
+    private function validateRange(Shape $shape, $length, $descriptor): void
     {
         if ($this->constraints['min']) {
             $min = $shape['min'];
@@ -328,7 +328,7 @@ class Validator
         return !is_null($value);
     }
 
-    private function addError($message)
+    private function addError($message): void
     {
         $this->errors[] =
             implode('', array_map(function ($s) { return "[{$s}]"; }, $this->path))

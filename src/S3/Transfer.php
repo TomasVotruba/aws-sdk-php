@@ -423,7 +423,7 @@ class Transfer implements PromisorInterface
         return $relative_file_path;
     }
 
-    private function addDebugToBefore($debug)
+    private function addDebugToBefore($debug): void
     {
         $before = $this->before;
         $sourcePath = $this->sourceMetadata['path'];
