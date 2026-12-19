@@ -94,7 +94,8 @@ trait DecryptionTrait
     private function getTagFromCiphertextStream(
         StreamInterface $cipherText,
         $tagLength
-    ) {
+    ): string
+    {
         $cipherTextSize = $cipherText->getSize();
         if ($cipherTextSize == null || $cipherTextSize <= 0) {
             throw new \RuntimeException('Cannot decrypt a stream of unknown'
