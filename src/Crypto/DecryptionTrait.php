@@ -110,7 +110,8 @@ trait DecryptionTrait
     private function getStrippedCiphertextStream(
         StreamInterface $cipherText,
         $tagLength
-    ) {
+    ): LimitStream
+    {
         $cipherTextSize = $cipherText->getSize();
         if ($cipherTextSize == null || $cipherTextSize <= 0) {
             throw new \RuntimeException('Cannot decrypt a stream of unknown'

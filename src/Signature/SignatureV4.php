@@ -591,7 +591,7 @@ class SignatureV4 implements SignatureInterface
         return $storedHeaders;
     }
 
-    private function CRTRequestFromGuzzleRequest($request)
+    private function CRTRequestFromGuzzleRequest($request): Request
     {
         return new Request(
             $request->getMethod(),

@@ -13,7 +13,7 @@ trait S3ControlTestingTrait
      * @param array $args
      * @return S3ControlClient
      */
-    private function getTestClient(array $args)
+    private function getTestClient(array $args): S3ControlClient
     {
         $params = [
             'version' => '2018-08-20',

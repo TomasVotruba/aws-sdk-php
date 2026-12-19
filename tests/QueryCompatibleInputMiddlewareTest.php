@@ -139,7 +139,7 @@ class QueryCompatibleInputMiddlewareTest extends TestCase
         $this->assertStringNotContainsString('query-compatible-input', $list->__toString());
     }
 
-    private function generateTestClient(Service $service, $args = [])
+    private function generateTestClient(Service $service, $args = []): AwsClient
     {
         return new AwsClient(
             array_merge(
@@ -157,7 +157,7 @@ class QueryCompatibleInputMiddlewareTest extends TestCase
         );
     }
 
-    private function generateTestService($queryCompatible = true)
+    private function generateTestService($queryCompatible = true): Service
     {
         return new Service(
             [

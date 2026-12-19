@@ -258,7 +258,7 @@ class RequestCompressionMiddlewareTest extends TestCase
      *
      * @return AwsClient
      */
-    private function generateTestClient(Service $service, $args = [])
+    private function generateTestClient(Service $service, $args = []): AwsClient
     {
         return new AwsClient(
             array_merge(
@@ -279,7 +279,7 @@ class RequestCompressionMiddlewareTest extends TestCase
         );
     }
 
-    private function generateTestService()
+    private function generateTestService(): Service
     {
         $cloudwatchCompressionModel = require(__DIR__ . '/fixtures/api-2.json.php');
         return new Service(

@@ -310,7 +310,7 @@ class ClientSideMonitoringContext
         );
     }
 
-    private function createCredentials(array $configuration)
+    private function createCredentials(array $configuration): Credentials
     {
         if (!empty($configuration['sessionToken'])) {
             $token = $configuration['sessionToken'];
@@ -325,7 +325,7 @@ class ClientSideMonitoringContext
         );
     }
 
-    private function generateResponse($attemptResponse, $command)
+    private function generateResponse($attemptResponse, $command): AwsException|ConfigurationException|Result
     {
         $transferStats = [
             'total_time' => !empty($attemptResponse['totalTime'])
