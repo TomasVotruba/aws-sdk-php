@@ -132,7 +132,7 @@ class RequestCompressionMiddleware
         return false;
     }
 
-    private function hasStreamingTraitWithoutRequiresLength($command, $operation): bool
+    private function hasStreamingTraitWithoutRequiresLength(CommandInterface $command, $operation): bool
     {
         foreach ($operation->getInput()->getMembers() as $name => $member) {
             if (isset($command[$name])
