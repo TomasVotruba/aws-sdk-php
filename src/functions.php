@@ -31,7 +31,7 @@ function constantly($value)
  *
  * @return \Generator
  */
-function filter($iterable, callable $pred)
+function filter($iterable, callable $pred): \Generator
 {
     foreach ($iterable as $value) {
         if ($pred($value)) {
@@ -48,7 +48,7 @@ function filter($iterable, callable $pred)
  *
  * @return \Generator
  */
-function map($iterable, callable $f)
+function map($iterable, callable $f): \Generator
 {
     foreach ($iterable as $value) {
         yield $f($value);
@@ -65,7 +65,7 @@ function map($iterable, callable $f)
  *
  * @return \Generator
  */
-function flatmap($iterable, callable $f)
+function flatmap($iterable, callable $f): \Generator
 {
     foreach (map($iterable, $f) as $outer) {
         foreach ($outer as $inner) {
@@ -82,7 +82,7 @@ function flatmap($iterable, callable $f)
  *
  * @return \Generator
  */
-function partition($iterable, $size)
+function partition($iterable, $size): \Generator
 {
     $buffer = [];
     foreach ($iterable as $value) {
@@ -186,7 +186,7 @@ function clear_compiled_json(): void
  *
  * @return \Generator Yields relative filename strings.
  */
-function dir_iterator($path, $context = null)
+function dir_iterator($path, $context = null): \Generator
 {
     $dh = $context ? opendir($path, $context) : opendir($path);
     if (!$dh) {
@@ -210,7 +210,7 @@ function dir_iterator($path, $context = null)
  *
  * @return \Generator Yields absolute filenames.
  */
-function recursive_dir_iterator($path, $context = null)
+function recursive_dir_iterator($path, $context = null): \Generator
 {
     $invalid = ['.' => true, '..' => true];
     $pathLen = strlen($path) + 1;
