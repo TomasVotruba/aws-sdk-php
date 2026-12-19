@@ -55,7 +55,7 @@ class ClassAnnotationUpdater
         return false;
     }
 
-    private function splitClassFile(array $lines)
+    private function splitClassFile(array $lines): array
     {
         $classLineOffset = $this->reflection->getStartLine() - 1;
         return [

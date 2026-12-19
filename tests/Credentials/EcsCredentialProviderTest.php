@@ -293,7 +293,7 @@ class EcsCredentialProviderTest extends TestCase
 
     private static function getCredentialArray(
         $key, $secret, $token = null, $time = null, $success = true
-    ){
+    ): array{
         return [
             'Code'            => $success ? 'Success' : 'Failed',
             'AccessKeyId'     => $key,

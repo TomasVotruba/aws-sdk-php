@@ -402,7 +402,7 @@ class AwsClient implements AwsClientInterface
      *
      * @return array
      */
-    private function parseClass()
+    private function parseClass(): array
     {
         $klass = get_class($this);
 

@@ -168,7 +168,7 @@ class TraceMiddleware
         $this->write($str . "\n");
     }
 
-    private function commandArray(CommandInterface $cmd)
+    private function commandArray(CommandInterface $cmd): array
     {
         return [
             'instance' => spl_object_id($cmd),

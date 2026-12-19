@@ -338,7 +338,7 @@ class SignatureV4 implements SignatureInterface
      * @param string $payload Hash of the request payload
      * @return array Returns an array of context information
      */
-    private function createContext(array $parsedRequest, $payload)
+    private function createContext(array $parsedRequest, $payload): array
     {
         $blacklist = $this->getHeaderBlacklist();
 
@@ -510,7 +510,7 @@ class SignatureV4 implements SignatureInterface
     }
 
 
-    private function parseRequest(RequestInterface $request)
+    private function parseRequest(RequestInterface $request): array
     {
         // Clean up any previously set headers.
         /** @var RequestInterface $request */

@@ -259,7 +259,7 @@ class MultiRegionClient implements AwsClientInterface
         return strtolower(substr($klass, strrpos($klass, '\\') + 1, -17));
     }
 
-    private function getRegionFromArgs(array $args)
+    private function getRegionFromArgs(array $args): array
     {
         $region = isset($args['@region'])
             ? $args['@region']

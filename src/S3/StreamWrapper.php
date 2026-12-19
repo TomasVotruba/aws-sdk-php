@@ -709,7 +709,7 @@ class StreamWrapper
         return $client;
     }
 
-    private function getBucketKey($path)
+    private function getBucketKey($path): array
     {
         // Remove the protocol
         $parts = explode('://', $path, 2);
@@ -940,7 +940,7 @@ class StreamWrapper
      *
      * @return array
      */
-    private function getStatTemplate()
+    private function getStatTemplate(): array
     {
         return [
             0  => 0,  'dev'     => 0,
