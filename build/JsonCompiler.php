@@ -69,7 +69,7 @@ return $code;
 EOPHP;
     }
 
-    private function getDecodedData()
+    private function getDecodedData(): mixed
     {
         return json_decode(
             strtr(file_get_contents($this->path), self::$tokensToReplace),

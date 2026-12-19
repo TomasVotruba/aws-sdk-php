@@ -301,7 +301,7 @@ class RequestCompressionMiddlewareTest extends TestCase
 XML;
     }
 
-    private static function getMockMetricData($numElements)
+    private static function getMockMetricData($numElements): array
     {
         //40 brings the request body size above the default minimum
         // compression threshold of 10240. 10919 to be exact.

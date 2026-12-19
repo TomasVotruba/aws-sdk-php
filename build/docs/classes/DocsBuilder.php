@@ -443,7 +443,7 @@ EOT;
         }
     }
 
-    private function gatherServiceVersions()
+    private function gatherServiceVersions(): mixed
     {
         $manifest = __DIR__ . '/../../../src/data/manifest.json';
 
@@ -765,7 +765,7 @@ EOHTML;
         return $methodsToSkip;
     }
 
-    private function getFunctionAutocompleteIndex(Broker $broker)
+    private function getFunctionAutocompleteIndex(Broker $broker): array
     {
         $functions = array_filter(
             array_values($broker->getFunctions()),

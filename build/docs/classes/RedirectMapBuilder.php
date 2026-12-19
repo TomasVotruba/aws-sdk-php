@@ -84,7 +84,7 @@ class RedirectMapBuilder
         file_put_contents($this->outputDir, $redirectEntry);
     }
 
-    private function gatherServiceVersions()
+    private function gatherServiceVersions(): mixed
     {
         $manifest = __DIR__ . '/../../../src/data/manifest.json';
 

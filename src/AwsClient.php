@@ -825,7 +825,7 @@ class AwsClient implements AwsClientInterface
      *
      * @return array
      */
-    private function normalizeEndpointProviderArgs()
+    private function normalizeEndpointProviderArgs(): array
     {
         $normalizedBuiltIns = [];
 
