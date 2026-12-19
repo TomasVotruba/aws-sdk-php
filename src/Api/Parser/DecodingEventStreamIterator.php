@@ -298,7 +298,7 @@ class DecodingEventStreamIterator implements Iterator
         return [$this->unpackInt64($this->readAndHashBytes(8))[1], 8];
     }
 
-    private function unpackInt64($bytes)
+    private function unpackInt64($bytes): array|false
     {
         return unpack('J', $bytes);
     }

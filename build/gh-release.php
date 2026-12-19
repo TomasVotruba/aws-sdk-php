@@ -101,7 +101,7 @@ if ($pharAttempts === false) {
  * @param $filename
  * @return bool|int
  */
-function retryUpload($client, $uploadClient, $owner, $repo, $releaseBody, $uploadUrl, $filename)
+function retryUpload($client, $uploadClient, $owner, $repo, $releaseBody, $uploadUrl, $filename): int|false
 {
     $isSuccessful = false;
     $attempts = 0;

@@ -251,7 +251,7 @@ trait S3ClientTrait
             });
     }
 
-    private function determineBucketRegionFromExceptionBody(ResponseInterface $response)
+    private function determineBucketRegionFromExceptionBody(ResponseInterface $response): string|false
     {
         try {
             $element = $this->parseXml($response->getBody(), $response);

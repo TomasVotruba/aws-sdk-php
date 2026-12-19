@@ -77,14 +77,14 @@ EOPHP;
         );
     }
 
-    private function readPhpFile($path)
+    private function readPhpFile($path): string|false
     {
         return file_exists($path) ?
             file_get_contents($path)
             : '<?php return [];';
     }
 
-    private function writeFile($path, $contents)
+    private function writeFile($path, $contents): int|false
     {
         return file_put_contents(
             $path,

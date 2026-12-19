@@ -394,7 +394,7 @@ function is_valid_hostname($hostname): bool
  * @param $label
  * @return bool
  */
-function is_valid_hostlabel($label)
+function is_valid_hostlabel($label): int|false
 {
     return preg_match("/^(?!-)[a-zA-Z0-9-]{1,63}(?<!-)$/", $label);
 }

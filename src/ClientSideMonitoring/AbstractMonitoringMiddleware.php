@@ -274,7 +274,7 @@ abstract class AbstractMonitoringMiddleware
      * @param array $eventData
      * @return int
      */
-    private function sendEventData(array $eventData)
+    private function sendEventData(array $eventData): int|false
     {
         $socket = $this->prepareSocket();
         $datagram = json_encode($eventData);

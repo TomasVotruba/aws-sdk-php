@@ -380,7 +380,7 @@ abstract class RestSerializer
     /**
      * @return string|string[]
      */
-    private static function prepareHeaderValue($value)
+    private static function prepareHeaderValue($value): string|array
     {
         if (is_scalar($value)) {
             return (string) $value;

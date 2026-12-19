@@ -161,7 +161,7 @@ function item($data, $expires, $lock = false)
     return $item;
 }
 
-function start($id = null)
+function start($id = null): string|false
 {
     if ($id !== null) {
         session_id($id);

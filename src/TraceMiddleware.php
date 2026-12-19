@@ -307,7 +307,7 @@ class TraceMiddleware
         }
     }
 
-    private function str($value)
+    private function str($value): string|false
     {
         if (is_scalar($value)) {
             return (string) $value;

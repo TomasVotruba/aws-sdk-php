@@ -113,13 +113,13 @@ class RateLimiter
         $this->timeWindow = pow(($this->lastMaxRate * (1 - $this->beta) / $this->scaleConstant), 0.333);
     }
 
-    private function cubicSuccess($timestamp)
+    private function cubicSuccess($timestamp): int|float
     {
         $dt = $timestamp - $this->lastThrottleTime;
         return $this->scaleConstant * pow($dt - $this->timeWindow, 3) + $this->lastMaxRate;
     }
 
-    private function cubicThrottle($rateToUse)
+    private function cubicThrottle($rateToUse): int|float
     {
         return $rateToUse * $this->beta;
     }

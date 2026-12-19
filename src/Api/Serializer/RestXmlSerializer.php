@@ -39,7 +39,7 @@ class RestXmlSerializer extends RestSerializer
      * @param array $value
      * @return string
      */
-    private function getXmlBody(StructureShape $member, array $value)
+    private function getXmlBody(StructureShape $member, array $value): string|array
     {
         $xmlBody = $this->xmlBody->build($member, $value);
         $xmlBody = str_replace("'", "&apos;", $xmlBody);

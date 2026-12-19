@@ -118,7 +118,7 @@ class AesEncryptingStream implements AesStreamInterface
         }
     }
 
-    private function encryptBlock($length)
+    private function encryptBlock($length): string|false
     {
         if ($this->stream->eof()) {
             return '';

@@ -215,7 +215,7 @@ class LogFileIterator extends \IteratorIterator
      * @throws \InvalidArgumentException if the value cannot be converted to
      *     a timestamp
      */
-    private function normalizeDateValue($date)
+    private function normalizeDateValue($date): int|string|false
     {
         if (is_string($date)) {
             $date = strtotime($date);

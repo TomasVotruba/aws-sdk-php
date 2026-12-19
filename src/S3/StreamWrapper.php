@@ -729,7 +729,7 @@ class StreamWrapper
      *
      * @return array Hash of 'Bucket', 'Key', and custom params from the context
      */
-    private function withPath($path)
+    private function withPath($path): array
     {
         $params = $this->getOptions(true);
 

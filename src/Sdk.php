@@ -1006,7 +1006,7 @@ class Sdk
         return new self($args + $this->args);
     }
 
-    private function mergeArgs($namespace, array $manifest, array $args = [])
+    private function mergeArgs($namespace, array $manifest, array $args = []): array
     {
         // Merge provided args with stored, service-specific args.
         if (isset($this->args[$namespace])) {
