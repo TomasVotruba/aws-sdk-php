@@ -804,7 +804,7 @@ class S3ClientTest extends TestCase
         }
     }
 
-    private function getErrorXml()
+    private function getErrorXml(): string
     {
         return <<<EOXML
 <?xml version="1.0" encoding="UTF-8"?>
@@ -817,7 +817,7 @@ class S3ClientTest extends TestCase
 EOXML;
     }
 
-    private function getMalformedXml()
+    private function getMalformedXml(): string
     {
         return <<<EOXML
 <?xml version="1.0" encoding="UTF-8"?>
@@ -836,7 +836,7 @@ EOXML;
 EOXML;
     }
 
-    private function getWellFormedXml()
+    private function getWellFormedXml(): string
     {
         return '<?xml version="1.0" encoding="UTF-8"?><node></node>';
     }
@@ -872,7 +872,7 @@ EOXML;
         ]);
     }
 
-    private function getSocketTimeoutResponse()
+    private function getSocketTimeoutResponse(): string
     {
         return <<<EOXML
 <?xml version="1.0" encoding="UTF-8"?>
@@ -1122,7 +1122,7 @@ EOXML;
         $this->assertSame('test/yearmonth%3D201601/', $response['CommonPrefixes'][0]['Prefix']);
     }
 
-    private function getUrlEncodedListObjectsResponse()
+    private function getUrlEncodedListObjectsResponse(): string
     {
         return <<<EOXML
 <?xml version="1.0" encoding="UTF-8"?>

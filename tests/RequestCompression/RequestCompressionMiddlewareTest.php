@@ -288,7 +288,7 @@ class RequestCompressionMiddlewareTest extends TestCase
         );
     }
 
-    private static function generateXml()
+    private static function generateXml(): string
     {
         return <<<XML
 <?xml version="1.0" encoding="UTF-8"?>

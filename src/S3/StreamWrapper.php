@@ -524,7 +524,7 @@ class StreamWrapper
             : $result;
     }
 
-    private function formatKey($key)
+    private function formatKey($key): string
     {
         $protocol = explode('://', $this->openedPath)[0];
         return "{$protocol}://{$this->openedBucket}/{$key}";
@@ -926,7 +926,7 @@ class StreamWrapper
      *
      * @return string
      */
-    private function determineAcl($mode)
+    private function determineAcl($mode): string
     {
         switch (substr(decoct($mode), 0, 1)) {
             case '7': return 'public-read';

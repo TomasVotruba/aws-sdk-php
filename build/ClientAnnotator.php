@@ -407,7 +407,7 @@ class ClientAnnotator
         return $this->endpoint;
     }
 
-    private function getDefaultDocComment()
+    private function getDefaultDocComment(): string
     {
         $serviceName = $this->getApiDefinition()['metadata']['serviceFullName'];
         switch ($this->reflection->getParentClass()->getShortName()) {

@@ -49,7 +49,7 @@ class ServiceBuilder
         return $this->model['metadata']['serviceFullName'];
     }
 
-    private function generateDefaultClient()
+    private function generateDefaultClient(): string
     {
         return <<<EOPHP
 <?php
@@ -65,7 +65,7 @@ class {$this->namespace}Client extends AwsClient {}
 EOPHP;
     }
 
-    private function generateDefaultException()
+    private function generateDefaultException(): string
     {
         return <<<EOPHP
 <?php
