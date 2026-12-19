@@ -216,7 +216,7 @@ class ObjectUploaderTest extends TestCase
     }
 
     private static function generateStream(
-        $size, 
+        int $size,
         bool $sizeKnown = true,
         bool $seekable = true
     ): FnStream

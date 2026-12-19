@@ -19,7 +19,7 @@ class S3ExpressIdentityProviderTest extends TestCase
 
     const S3_TIMESTAMP_FORMAT = 'Y-m-d\TG:i:s\Z';
 
-    private function getCredentialResultFromTimestamp($timestamp): Result
+    private function getCredentialResultFromTimestamp(int $timestamp): Result
     {
         $expiration = date(self::S3_TIMESTAMP_FORMAT, $timestamp);
         return new Result([
