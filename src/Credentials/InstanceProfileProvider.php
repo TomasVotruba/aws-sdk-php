@@ -315,7 +315,7 @@ class InstanceProfileProvider
 
     private function handleRetryableException(
         \Exception $e,
-        $retryOptions,
+        array $retryOptions,
         $message
     ): void
     {
