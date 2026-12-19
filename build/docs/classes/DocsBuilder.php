@@ -1152,7 +1152,7 @@ EOT;
         return $this->getPrimitivePhpType($member);
     }
 
-    private function getEventStreamMemberText(StructureShape $member)
+    private function getEventStreamMemberText(StructureShape $member): string
     {
         return 'EventParsingIterator supplying the following structures: '
             . implode(', ',
@@ -1170,7 +1170,7 @@ EOT;
             );
     }
 
-    private function getDocumentText(StructureShape $member)
+    private function getDocumentText(StructureShape $member): string
     {
         return 'document (null|bool|string|numeric) or an (array|associative array)'
             . ' whose members are all valid documents';
@@ -1192,17 +1192,17 @@ EOT;
         }
     }
 
-    private function exampleSlug($name, $number)
+    private function exampleSlug($name, $number): string
     {
         return strtolower($name) . '-example-' . $number;
     }
 
-    private function memberSlug($name)
+    private function memberSlug($name): string
     {
         return 'shape-' . strtolower($name);
     }
 
-    private function memberLink($name)
+    private function memberLink($name): string
     {
         return '<a href="#' . $this->memberSlug($name) . '" aria-label="' . $name . '">' . $name . '</a>';
     }

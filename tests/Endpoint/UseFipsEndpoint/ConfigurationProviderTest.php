@@ -41,7 +41,7 @@ EOT;
         ];
     }
 
-    private function clearEnv()
+    private function clearEnv(): string
     {
         putenv(ConfigurationProvider::ENV_USE_FIPS_ENDPOINT . '=');
         putenv(ConfigurationProvider::ENV_PROFILE . '=');

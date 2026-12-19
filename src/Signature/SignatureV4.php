@@ -375,7 +375,7 @@ class SignatureV4 implements SignatureInterface
         return ['creq' => $canon, 'headers' => $signedHeadersString];
     }
 
-    private function getCanonicalizedQuery(array $query)
+    private function getCanonicalizedQuery(array $query): string
     {
         unset($query['X-Amz-Signature']);
 

@@ -249,7 +249,7 @@ class Transfer implements PromisorInterface
      *
      * @return string
      */
-    private function normalizePath($path)
+    private function normalizePath($path): string
     {
         return rtrim(str_replace('\\', '/', $path), '/');
     }
@@ -408,7 +408,7 @@ class Transfer implements PromisorInterface
         ]))->promise();
     }
 
-    private function createS3Key($filename)
+    private function createS3Key($filename): string
     {
         $filename = $this->normalizePath($filename);
         $relative_file_path = ltrim(

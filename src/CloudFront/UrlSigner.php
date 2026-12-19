@@ -81,7 +81,7 @@ class UrlSigner
             : (string) $uri;
     }
 
-    private function createRtmpUrl(UriInterface $uri)
+    private function createRtmpUrl(UriInterface $uri): string
     {
         // Use a relative URL when creating Flash player URLs
         $result = ltrim($uri->getPath(), '/');

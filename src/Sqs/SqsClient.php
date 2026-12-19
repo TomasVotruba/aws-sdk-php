@@ -288,12 +288,12 @@ class SqsClient extends AwsClient
         return md5($attributeValues);
     }
 
-    private static function calculateBodyMd5($message)
+    private static function calculateBodyMd5($message): string
     {
         return md5($message['Body']);
     }
 
-    private static function getEncodedStringPiece($piece)
+    private static function getEncodedStringPiece($piece): string
     {
         $utf8Piece = iconv(
             mb_detect_encoding($piece, mb_detect_order(), true),
@@ -303,12 +303,12 @@ class SqsClient extends AwsClient
         return self::getFourBytePieceLength($utf8Piece) . $utf8Piece;
     }
 
-    private static function getEncodedBinaryPiece($piece)
+    private static function getEncodedBinaryPiece($piece): string
     {
         return self::getFourBytePieceLength($piece) . $piece;
     }
 
-    private static function getFourBytePieceLength($piece)
+    private static function getFourBytePieceLength($piece): string
     {
         return pack('N', (int)strlen($piece));
     }

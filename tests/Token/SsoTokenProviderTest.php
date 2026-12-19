@@ -24,7 +24,7 @@ class SsoTokenProviderTest extends TestCase
     private $homedrive;
     private $homepath;
 
-    private function clearEnv() {
+    private function clearEnv(): string {
         putenv('AWS_SHARED_CREDENTIALS_FILE');
         putenv('HOME');
         putenv('AWS_PROFILE');

@@ -897,7 +897,7 @@ class MultipartCopy extends AbstractUploadManager
      * @param string $inputSource
      * @return string
      */
-    private function getInputSource($inputSource)
+    private function getInputSource($inputSource): string
     {
         $sourceBuilder = ArnParser::isArn($inputSource) ? '' : '/';
         $sourceBuilder .= ltrim(rawurldecode($inputSource), '/');

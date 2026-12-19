@@ -229,7 +229,7 @@ class Signer
         return $signature;
     }
 
-    private function encode($policy)
+    private function encode($policy): string
     {
         return strtr(base64_encode($policy), '+=/', '-_~');
     }

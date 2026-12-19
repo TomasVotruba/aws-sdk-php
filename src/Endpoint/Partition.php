@@ -260,7 +260,7 @@ final class Partition implements ArrayAccess, PartitionInterface
         return $this->data['services'][$service]['partitionEndpoint'];
     }
 
-    private function formatEndpoint($template, $service, $region, $dnsSuffix)
+    private function formatEndpoint($template, $service, $region, $dnsSuffix): string
     {
         return strtr($template, [
             '{service}' => $service,

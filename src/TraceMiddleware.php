@@ -322,7 +322,7 @@ class TraceMiddleware
         return ob_get_clean();
     }
 
-    private function streamStr(StreamInterface $body)
+    private function streamStr(StreamInterface $body): string
     {
         return $body->getSize() < $this->config['stream_size']
             ? (string) $body

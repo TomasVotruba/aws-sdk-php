@@ -81,7 +81,7 @@ class ChangelogBuilder
         return $arr;
     }
 
-    private function createTag($changelogFile)
+    private function createTag($changelogFile): string
     {
         if (!file_exists($changelogFile)) {
             throw new \RuntimeException('Changelog File Not Found', 2);
@@ -135,7 +135,7 @@ class ChangelogBuilder
         }
     }
 
-    private function generateChangelogString($changelog)
+    private function generateChangelogString($changelog): string
     {
         usort($changelog, function ($a, $b): int {
             return strcmp($a->category, $b->category);

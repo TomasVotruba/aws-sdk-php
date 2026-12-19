@@ -171,7 +171,8 @@ class BucketEndpointArnMiddleware
     private function generateAccessPointHost(
         BaseAccessPointArn $arn,
         RequestInterface $req
-    ) {
+    ): string
+    {
         if ($arn instanceof OutpostsAccessPointArn) {
             $accesspointName = $arn->getAccesspointName();
         } else {

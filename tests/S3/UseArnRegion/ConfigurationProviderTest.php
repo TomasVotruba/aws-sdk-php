@@ -41,7 +41,7 @@ EOT;
         ];
     }
 
-    private function clearEnv()
+    private function clearEnv(): string
     {
         putenv(ConfigurationProvider::ENV_USE_ARN_REGION . '=');
         putenv(ConfigurationProvider::ENV_CONFIG_FILE . '=');

@@ -31,7 +31,7 @@ class EcsCredentialProviderTest extends TestCase
     private $fulluripath;
     private $authtokenpath;
 
-    private function clearEnv()
+    private function clearEnv(): string
     {
         putenv(EcsCredentialProvider::ENV_URI . '=');
         unset($_SERVER[EcsCredentialProvider::ENV_URI]);

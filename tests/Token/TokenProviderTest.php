@@ -30,7 +30,7 @@ class TokenProviderTest extends TestCase
         unset($_SERVER['aws_str_to_time']);
     }
 
-    private function clearEnv()
+    private function clearEnv(): string
     {
         putenv('AWS_SHARED_CREDENTIALS_FILE');
         putenv('HOME');

@@ -373,7 +373,7 @@ class HandlerList implements \Countable
      *
      * @return string
      */
-    private function debugCallable($fn)
+    private function debugCallable($fn): string
     {
         if (is_string($fn)) {
             return "callable({$fn})";

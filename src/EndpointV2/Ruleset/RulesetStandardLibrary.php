@@ -553,7 +553,7 @@ class RulesetStandardLibrary
         return false;
     }
 
-    private function isValidIp($hostName)
+    private function isValidIp($hostName): string
     {
         $isWrapped = strpos($hostName, '[') === 0
             && strrpos($hostName, ']') === strlen($hostName) - 1;

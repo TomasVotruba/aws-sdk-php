@@ -152,7 +152,7 @@ class ObjectCopier implements PromisorInterface
         }
     }
 
-    private function getSourcePath()
+    private function getSourcePath(): string
     {
         $path = "/{$this->source['Bucket']}/";
         if (ArnParser::isArn($this->source['Bucket'])) {

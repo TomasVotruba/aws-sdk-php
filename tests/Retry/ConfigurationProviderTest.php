@@ -47,7 +47,7 @@ EOT;
         ];
     }
 
-    private function clearEnv()
+    private function clearEnv(): string
     {
         putenv(ConfigurationProvider::ENV_MODE . '=');
         putenv(ConfigurationProvider::ENV_MAX_ATTEMPTS . '=');

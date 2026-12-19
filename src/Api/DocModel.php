@@ -114,7 +114,7 @@ class DocModel
     }
 
 
-    private function clean($content)
+    private function clean($content): string
     {
         if (!$content) {
             return '';

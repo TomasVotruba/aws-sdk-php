@@ -77,7 +77,7 @@ class ClassAnnotationUpdater
         return $preamble;
     }
 
-    private function buildUpdatedDocBlock()
+    private function buildUpdatedDocBlock(): string
     {
         $docBlockLines = explode(
             PHP_EOL,

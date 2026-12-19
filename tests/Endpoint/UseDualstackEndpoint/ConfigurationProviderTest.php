@@ -41,7 +41,7 @@ EOT;
         ];
     }
 
-    private function clearEnv()
+    private function clearEnv(): string
     {
         putenv(ConfigurationProvider::ENV_USE_DUAL_STACK_ENDPOINT . '=');
         putenv(ConfigurationProvider::ENV_CONFIG_FILE . '=');

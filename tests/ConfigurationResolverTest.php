@@ -55,7 +55,7 @@ EOT;
         ];
     }
 
-    private function clearEnv()
+    private function clearEnv(): string
     {
         putenv(
             ConfigurationResolver::$envPrefix . strtoupper(self::$configurationKey) . '='

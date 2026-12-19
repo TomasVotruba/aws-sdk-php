@@ -43,7 +43,7 @@ EOT;
         ];
     }
 
-    private function clearEnv()
+    private function clearEnv(): string
     {
         putenv(ConfigurationProvider::ENV_ENDPOINTS_TYPE . '=');
         putenv(ConfigurationProvider::ENV_CONFIG_FILE . '=');

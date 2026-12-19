@@ -169,7 +169,7 @@ class NativeStreamContext implements
         Assert::assertSame([$file], scandir($this->getS3Path($dir)));
     }
 
-    private function getS3Path($path)
+    private function getS3Path($path): string
     {
         return 's3://' . self::$bucket . '/' . ltrim($path, '/');
     }

@@ -188,7 +188,7 @@ class ClientAnnotator
         return $annotations;
     }
 
-    private function getAnnotationLine($method, $return, array $versionsWithSupport)
+    private function getAnnotationLine($method, $return, array $versionsWithSupport): string
     {
         $signature = lcfirst($method) . '(array $args = [])';
         $annotation = " * @method $return $signature";

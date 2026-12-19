@@ -200,7 +200,8 @@ class EndpointDiscoveryMiddleware
         CredentialsInterface $creds,
         CommandInterface $cmd,
         array $identifiers
-    ) {
+    ): string
+    {
         $key = $this->service->getServiceName() . '_' . $creds->getAccessKeyId();
         if (!empty($identifiers)) {
             $key .= '_' . $cmd->getName();

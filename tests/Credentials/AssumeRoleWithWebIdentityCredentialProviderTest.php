@@ -25,7 +25,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
 
     use UsesServiceTrait;
 
-    private function clearEnv()
+    private function clearEnv(): string
     {
         putenv('AWS_ROLE_SESSION_NAME');
         $dir = sys_get_temp_dir() . '/.aws';

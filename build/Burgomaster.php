@@ -320,7 +320,7 @@ EOT
      *
      * @return string
      */
-    private function createStub($dest, $autoloaderFilename = 'autoloader.php', $alias = null)
+    private function createStub($dest, $autoloaderFilename = 'autoloader.php', $alias = null): string
     {
         $this->startSection('stub');
         $this->debug("Creating phar stub at $dest");

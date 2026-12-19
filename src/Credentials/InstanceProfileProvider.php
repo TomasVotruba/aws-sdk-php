@@ -342,7 +342,7 @@ class InstanceProfileProvider
         return null;
     }
 
-    private function createErrorMessage($previous)
+    private function createErrorMessage($previous): string
     {
         return "Error retrieving credentials from the instance profile "
             . "metadata service. ({$previous})";
