@@ -269,7 +269,7 @@ class PerformanceContext implements Context, SnippetAcceptingContext
             . " without required parameters");
     }
 
-    private function getOpenFileHandleCount()
+    private function getOpenFileHandleCount(): int
     {
         if (self::isRunningOnWindows()) {
             return 0;

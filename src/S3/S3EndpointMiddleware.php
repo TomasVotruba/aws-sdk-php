@@ -141,7 +141,8 @@ class S3EndpointMiddleware
     private function endpointPatternDecider(
         CommandInterface $command,
         RequestInterface $request
-    ) {
+    ): int
+    {
         $accelerate = isset($command['@use_accelerate_endpoint'])
             ? $command['@use_accelerate_endpoint'] : $this->accelerateByDefault;
         $dualStack = isset($command['@use_dual_stack_endpoint'])
