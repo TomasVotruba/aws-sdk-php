@@ -357,7 +357,7 @@ class S3ClientTest extends TestCase
     }
 
     private static function getS3ErrorMock(
-        $errCode,
+        string $errCode,
         $statusCode,
         $deleteMarker = false
     ): S3Exception

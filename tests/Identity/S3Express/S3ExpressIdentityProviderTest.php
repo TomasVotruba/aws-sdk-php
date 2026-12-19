@@ -91,7 +91,7 @@ class S3ExpressIdentityProviderTest extends TestCase
         self::assertSame($after, $identity->getExpiration());
     }
 
-    private function getSessionResult($sessionToken): Result
+    private function getSessionResult(string $sessionToken): Result
     {
         return new Result([
             'Credentials' => [

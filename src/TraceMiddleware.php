@@ -152,7 +152,7 @@ class TraceMiddleware
         $this->prevOutput = $entry;
     }
 
-    private function compareStep(array $a, array $b, $title, array $keys): void
+    private function compareStep(array $a, array $b, string $title, array $keys): void
     {
         $changes = [];
         foreach ($keys as $key) {

@@ -368,7 +368,7 @@ EOT;
         return (bool) file_put_contents("{$this->outputDir}/{$name}", $html);
     }
 
-    private function replaceInner($name, $replace, $search = '{{ contents }}'): void
+    private function replaceInner($name, $replace, string $search = '{{ contents }}'): void
     {
         $name = str_replace('.html', '', $name);
         fwrite(STDOUT, "Updating file: {$name}.\n");

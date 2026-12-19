@@ -262,7 +262,7 @@ class S3EndpointMiddleware
     private function applyAccelerateEndpoint(
         CommandInterface $command,
         RequestInterface $request,
-        $pattern
+        string $pattern
     ) {
         $request = $request->withUri(
             $request->getUri()

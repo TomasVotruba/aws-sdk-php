@@ -228,7 +228,7 @@ class Validator
         }
     }
 
-    private function validateRange(Shape $shape, $length, $descriptor): void
+    private function validateRange(Shape $shape, $length, string $descriptor): void
     {
         if ($this->constraints['min']) {
             $min = $shape['min'];

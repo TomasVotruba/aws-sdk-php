@@ -687,7 +687,7 @@ class StreamWrapper
      *
      * @return mixed|null
      */
-    private function getOption($name)
+    private function getOption(string $name)
     {
         $options = $this->getOptions();
 
