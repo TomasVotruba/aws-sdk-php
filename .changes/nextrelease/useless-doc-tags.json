@@ -1,0 +1,7 @@
+[
+    {
+        "type": "enhancement",
+        "category": "",
+        "description": "Removes doc tags that only repeat native types."
+    }
+]
