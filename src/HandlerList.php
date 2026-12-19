@@ -452,7 +452,7 @@ class HandlerList implements \Countable
      * @param callable $middleware Middleware function to add.
      * @param bool     $prepend    Prepend instead of append.
      */
-    private function add($step, $name, callable $middleware, $prepend = false): void
+    private function add(string $step, $name, callable $middleware, $prepend = false): void
     {
         $this->sorted = null;
 

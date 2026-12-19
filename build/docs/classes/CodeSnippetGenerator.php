@@ -64,7 +64,7 @@ class CodeSnippetGenerator
         return is_array($value) || $value instanceof \Traversable;
     }
 
-    private function visit(Shape $shape, $value, $indent, $path, $comments)
+    private function visit(Shape $shape, $value, string $indent, $path, $comments)
     {
         switch ($shape['type']) {
             case 'structure':

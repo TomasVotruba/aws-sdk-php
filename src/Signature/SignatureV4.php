@@ -312,7 +312,7 @@ class SignatureV4 implements SignatureInterface
         return '/' . str_replace('%2F', '/', $doubleEncoded);
     }
 
-    private function createStringToSign($longDate, $credentialScope, $creq)
+    private function createStringToSign(string $longDate, $credentialScope, $creq)
     {
         $hash = hash('sha256', $creq);
 

@@ -776,7 +776,7 @@ class CredentialProvider
     private static function cacheCredentials(
         callable $provider,
         CacheInterface $cache,
-        $cacheKey
+        string $cacheKey
     ) {
         return function () use ($provider, $cache, $cacheKey) {
             static $initialized = false;
@@ -1552,7 +1552,7 @@ class CredentialProvider
         };
     }
 
-    private static function reject($msg)
+    private static function reject(string $msg)
     {
         return new Promise\RejectedPromise(new CredentialsException($msg));
     }
@@ -1567,7 +1567,7 @@ class CredentialProvider
      *
      * @return Promise\RejectedPromise
      */
-    private static function rejectNonRecoverable($msg)
+    private static function rejectNonRecoverable(string $msg)
     {
         return new Promise\RejectedPromise(
             new NonRecoverableCredentialsException($msg)
@@ -1624,7 +1624,7 @@ class CredentialProvider
      * @param $config
      * @return Promise\PromiseInterface
      */
-    private static function getSsoCredentials($profiles, $ssoProfileName, $filename, $config)
+    private static function getSsoCredentials($profiles, string $ssoProfileName, $filename, $config)
     {
         if (empty($config['ssoOidcClient'])) {
             $ssoProfile = $profiles[$ssoProfileName];
@@ -1708,7 +1708,7 @@ class CredentialProvider
      * @param $config
      * @return Promise\PromiseInterface
      */
-    private static function getSsoCredentialsLegacy($profiles, $ssoProfileName, $filename, $config)
+    private static function getSsoCredentialsLegacy($profiles, string $ssoProfileName, $filename, $config)
     {
         $ssoProfile = $profiles[$ssoProfileName];
         if (empty($ssoProfile['sso_start_url'])

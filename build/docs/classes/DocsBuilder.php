@@ -357,7 +357,7 @@ EOT;
         return $html;
     }
 
-    private function writeThemeFile($name, $contents): bool
+    private function writeThemeFile($name, string $contents): bool
     {
         $name = str_replace('.html', '', $name);
         $name .= '.html';
