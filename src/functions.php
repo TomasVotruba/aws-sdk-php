@@ -169,7 +169,7 @@ function load_compiled_json($path)
 /**
  * No-op
  */
-function clear_compiled_json()
+function clear_compiled_json(): void
 {
     // pass
 }

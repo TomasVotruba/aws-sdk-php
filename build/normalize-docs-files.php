@@ -1,7 +1,7 @@
 <?php
 
 // Function to normalize and move files
-function normalizeAndMoveFiles($directory, $prefix) {
+function normalizeAndMoveFiles($directory, $prefix): void {
     $files = glob($directory . '/*');
     foreach ($files as $file) {
         if (is_file($file)) {
@@ -23,7 +23,7 @@ function normalizeAndMoveFiles($directory, $prefix) {
 }
 
 // Function to update hrefs in HTML files
-function updateHtmlHrefs($directory) {
+function updateHtmlHrefs($directory): void {
     $htmlFiles = glob($directory . '/*.html');
     foreach ($htmlFiles as $file) {
         $doc = new DOMDocument();
@@ -109,7 +109,7 @@ function updateHtmlHrefs($directory) {
     }
 }
 
-function updateSearchIndex($filePath) {
+function updateSearchIndex($filePath): void {
     // Read the content of the file
     $content = file_get_contents($filePath);
     if ($content === false) {
@@ -142,7 +142,7 @@ function updateSearchIndex($filePath) {
     }
 }
 
-function insertSnsValidatorNotice($directory)
+function insertSnsValidatorNotice($directory): void
 {
     $targetFile = $directory . '/class-Aws.Sns.MessageValidator.html';
 
@@ -196,7 +196,7 @@ function insertSnsValidatorNotice($directory)
     echo "Added SNS validator notice to MessageValidator documentation\n";
 }
 
-function copyDirectory($src, $dst) {
+function copyDirectory($src, $dst): void {
     if (!file_exists($dst)) {
         mkdir($dst, 0777, true);
     }

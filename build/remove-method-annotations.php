@@ -6,7 +6,7 @@
  *   on the client class.
  */
 
-function removeMethodAnnotations($dir, $fileSuffix) {
+function removeMethodAnnotations($dir, $fileSuffix): void {
     $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir));
 
     foreach ($iterator as $file) {

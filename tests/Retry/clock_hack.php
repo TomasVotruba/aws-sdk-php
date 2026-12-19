@@ -18,7 +18,7 @@ function microtime($asFloat = false)
         : sprintf('%.8F %d', $time - floor($time), (int) floor($time));
 }
 
-function usleep($microseconds)
+function usleep($microseconds): void
 {
     if (!isset($_SERVER['aws_retry_sleeps'])) {
         \usleep($microseconds);

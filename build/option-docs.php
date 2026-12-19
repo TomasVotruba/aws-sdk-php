@@ -1,7 +1,7 @@
 <?php
 require __DIR__  . '/../vendor/autoload.php';
 
-function generateDocblock(array $args)
+function generateDocblock(array $args): void
 {
     foreach ($args as $name => $value) {
         if (!isset($value['doc']) || !empty($value['internal'])) {
