@@ -46,7 +46,7 @@ class EncryptionDecryptionTraitV3Test extends TestCase
                 return new \stdClass();
             }
             
-            protected function getCipherOpenSslName($cipher, $keySize)
+            protected function getCipherOpenSslName($cipher, $keySize): string
             {
                 return "aes-{$keySize}-{$cipher}";
             }
@@ -67,7 +67,7 @@ class EncryptionDecryptionTraitV3Test extends TestCase
                 return new \stdClass();
             }
             
-            protected function getCipherFromAesName($aesName)
+            protected function getCipherFromAesName($aesName): string
             {
                 switch ($aesName) {
                     case 'AES/GCM/NoPadding':
@@ -102,7 +102,7 @@ class EncryptionDecryptionTraitV3Test extends TestCase
                 return in_array($cipher, ['gcm', 'cbc']);
             }
             
-            protected function getCipherOpenSslName($cipher, $keySize)
+            protected function getCipherOpenSslName($cipher, $keySize): string
             {
                 return "aes-{$keySize}-{$cipher}";
             }

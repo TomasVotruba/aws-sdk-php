@@ -29,7 +29,7 @@ class MaterialsDescriptionDecodeTest extends TestCase
 
         $this->v2DecryptionClass = new class {
             use DecryptionTraitV2;
-            protected function getCipherFromAesName($aesName) { return 'gcm'; }
+            protected function getCipherFromAesName($aesName): string { return 'gcm'; }
             protected function buildCipherMethod($cipherName, $iv, $keySize) { return new \stdClass(); }
             protected function getKeyCommitmentPolicy(array $args): string
             {
@@ -39,7 +39,7 @@ class MaterialsDescriptionDecodeTest extends TestCase
 
         $this->v3DecryptionClass = new class {
             use DecryptionTraitV3;
-            protected function getCipherFromAesName($aesName) { return 'gcm'; }
+            protected function getCipherFromAesName($aesName): string { return 'gcm'; }
             protected function buildCipherMethod($cipherName, $iv, $keySize) { return new \stdClass(); }
         };
     }
