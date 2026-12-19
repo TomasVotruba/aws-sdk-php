@@ -286,7 +286,7 @@ class SsoTokenProvider implements RefreshableTokenProviderInterface
      * @param $tokenLocation
      * @return mixed
      */
-    private function validateTokenData($tokenLocation, array $tokenData)
+    private function validateTokenData($tokenLocation, array $tokenData): array
     {
         foreach (['accessToken', 'expiresAt'] as $requiredProp) {
             if (empty($tokenData[$requiredProp])) {

@@ -64,7 +64,7 @@ class GuzzleHandler
             );
     }
 
-    private function parseOptions(array $options)
+    private function parseOptions(array $options): array
     {
         if (isset($options['http_stats_receiver'])) {
             $fn = $options['http_stats_receiver'];

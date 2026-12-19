@@ -474,7 +474,7 @@ class SignatureV4 implements SignatureInterface
         return $duration;
     }
 
-    private function moveHeadersToQuery(array $parsedRequest)
+    private function moveHeadersToQuery(array $parsedRequest): array
     {
         $presignDenyList = $this->getPresignHeaderDenyList();
         $queryExempt = $this->getPresignHeaderQueryExemptList();
