@@ -239,7 +239,7 @@ class EventParsingIterator implements Iterator
         return $parsedPayload;
     }
 
-    private function parseError(array $event)
+    private function parseError(array $event): never
     {
         throw new EventStreamDataException(
             $event['headers'][':error-code'],
