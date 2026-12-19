@@ -157,7 +157,7 @@ class QueryCompatibleInputMiddlewareTest extends TestCase
         );
     }
 
-    private function generateTestService($queryCompatible = true): Service
+    private function generateTestService(bool $queryCompatible = true): Service
     {
         return new Service(
             [

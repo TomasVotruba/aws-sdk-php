@@ -1056,7 +1056,7 @@ EOT;
     private function renderShape(
         DocModel $docs,
         StructureShape $shape,
-        $showTitle = true
+        bool $showTitle = true
     ): HtmlDocument {
         $html = new HtmlDocument();
 

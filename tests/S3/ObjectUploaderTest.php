@@ -217,8 +217,8 @@ class ObjectUploaderTest extends TestCase
 
     private static function generateStream(
         $size, 
-        $sizeKnown = true, 
-        $seekable = true
+        bool $sizeKnown = true,
+        bool $seekable = true
     ): FnStream
     {
         return FnStream::decorate(Psr7\Utils::streamFor(str_repeat('.', $size)), [

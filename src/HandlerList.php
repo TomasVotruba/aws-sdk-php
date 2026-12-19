@@ -340,7 +340,7 @@ class HandlerList implements \Countable
      * @param callable $middleware
      * @param          $before
      */
-    private function splice($findName, $withName, callable $middleware, $before): void
+    private function splice($findName, $withName, callable $middleware, bool $before): void
     {
         if (!isset($this->named[$findName])) {
             throw new \InvalidArgumentException("$findName not found");
@@ -452,7 +452,7 @@ class HandlerList implements \Countable
      * @param callable $middleware Middleware function to add.
      * @param bool     $prepend    Prepend instead of append.
      */
-    private function add(string $step, $name, callable $middleware, $prepend = false): void
+    private function add(string $step, $name, callable $middleware, bool $prepend = false): void
     {
         $this->sorted = null;
 
