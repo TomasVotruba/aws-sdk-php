@@ -122,7 +122,7 @@ class ApiCallAttemptMonitoringMiddleware extends AbstractMonitoringMiddleware
         throw new \InvalidArgumentException('Parameter must be an instance of ResultInterface, AwsException or Exception.');
     }
 
-    private static function getResultAttemptLatency(ResultInterface $result)
+    private static function getResultAttemptLatency(ResultInterface $result): ?int
     {
         if (isset($result['@metadata']['transferStats']['http'])) {
             $attempt = end($result['@metadata']['transferStats']['http']);
@@ -144,7 +144,7 @@ class ApiCallAttemptMonitoringMiddleware extends AbstractMonitoringMiddleware
         return null;
     }
 
-    private static function getResultDnsLatency(ResultInterface $result)
+    private static function getResultDnsLatency(ResultInterface $result): ?int
     {
         if (isset($result['@metadata']['transferStats']['http'])) {
             $attempt = end($result['@metadata']['transferStats']['http']);
@@ -160,7 +160,8 @@ class ApiCallAttemptMonitoringMiddleware extends AbstractMonitoringMiddleware
         return $result['@metadata']['statusCode'];
     }
 
-    private static function getAwsExceptionAttemptLatency(AwsException $e) {
+    private static function getAwsExceptionAttemptLatency(AwsException $e): ?int
+    {
         $attempt = $e->getTransferInfo();
         if (isset($attempt['total_time'])) {
             return (int) floor($attempt['total_time'] * 1000);
@@ -184,7 +185,8 @@ class ApiCallAttemptMonitoringMiddleware extends AbstractMonitoringMiddleware
         return null;
     }
 
-    private static function getAwsExceptionDnsLatency(AwsException $e) {
+    private static function getAwsExceptionDnsLatency(AwsException $e): ?int
+    {
         $attempt = $e->getTransferInfo();
         if (isset($attempt['namelookup_time'])) {
             return (int) floor($attempt['namelookup_time'] * 1000);

@@ -90,7 +90,7 @@ class EndpointRule extends AbstractRule
     private function resolveHeaders(
         array $inputParameters,
         RulesetStandardLibrary $standardLibrary
-    )
+    ): ?array
     {
         $headers = isset($this->endpoint['headers']) ? $this->endpoint['headers'] : null;
         if (is_null($headers)) {

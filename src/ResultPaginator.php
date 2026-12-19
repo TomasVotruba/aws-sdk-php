@@ -194,7 +194,7 @@ class ResultPaginator implements \Iterator
         return $this->client->getCommand($this->operation, array_merge($args, ($nextToken ?: [])));
     }
 
-    private function determineNextToken(Result $result)
+    private function determineNextToken(Result $result): ?array
     {
         if (!$this->config['output_token']) {
             return null;

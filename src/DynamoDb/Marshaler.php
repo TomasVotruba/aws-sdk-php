@@ -327,7 +327,7 @@ class Marshaler
      * @return array|null
      * @phpstan-return AttributeValue|null
      */
-    private function handleInvalid(string $message)
+    private function handleInvalid(string $message): ?array
     {
         if ($this->options['ignore_invalid']) {
             return null;

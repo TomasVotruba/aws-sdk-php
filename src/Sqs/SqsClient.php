@@ -259,7 +259,7 @@ class SqsClient extends AwsClient
      *                     attributes.
      * @link http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-attributes.html#message-attributes-items-validation
      */
-    private static function calculateMessageAttributesMd5($message)
+    private static function calculateMessageAttributesMd5($message): ?string
     {
         if (empty($message['MessageAttributes'])
             || !is_array($message['MessageAttributes'])
