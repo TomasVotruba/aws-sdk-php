@@ -128,7 +128,8 @@ class S3EndpointMiddleware
     private static function isRequestHostStyleCompatible(
         CommandInterface $command,
         RequestInterface $request
-    ) {
+    ): bool
+    {
         return S3Client::isBucketDnsCompatible($command['Bucket'])
             && (
                 $request->getUri()->getScheme() === 'http'
@@ -173,7 +174,7 @@ class S3EndpointMiddleware
         return self::PATH_STYLE;
     }
 
-    private function canAccelerate(CommandInterface $command)
+    private function canAccelerate(CommandInterface $command): bool
     {
         return empty(self::$exclusions[$command->getName()])
             && S3Client::isBucketDnsCompatible($command['Bucket']);

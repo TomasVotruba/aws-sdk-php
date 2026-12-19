@@ -247,12 +247,12 @@ class Validator
         }
     }
 
-    private function checkArray($arr)
+    private function checkArray($arr): bool
     {
         return array_is_list($arr) || Aws\is_associative($arr);
     }
 
-    private function checkCanString($value)
+    private function checkCanString($value): bool
     {
         static $valid = [
             'string'  => true,
@@ -314,7 +314,7 @@ class Validator
             || is_bool($value);
     }
 
-    private function checkUnion($value)
+    private function checkUnion($value): bool
     {
         if (is_array($value)) {
             $nonNullCount = 0;
@@ -336,7 +336,7 @@ class Validator
             . $message;
     }
 
-    private function canJsonEncode($data)
+    private function canJsonEncode($data): bool
     {
         return !is_resource($data);
     }

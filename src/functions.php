@@ -379,7 +379,7 @@ function manifest($service = null)
  * @param string $hostname
  * @return bool
  */
-function is_valid_hostname($hostname)
+function is_valid_hostname($hostname): bool
 {
     return (
         preg_match("/^([a-z\d](-*[a-z\d])*)(\.([a-z\d](-*[a-z\d])*))*\.?$/i", $hostname)
@@ -715,7 +715,7 @@ function is_valid_epoch($input)
  * @param $region
  * @return bool
  */
-function is_fips_pseudo_region($region)
+function is_fips_pseudo_region($region): bool
 {
     return strpos($region, 'fips-') !== false || strpos($region, '-fips') !== false;
 }

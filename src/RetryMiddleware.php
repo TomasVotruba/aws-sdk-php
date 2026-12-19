@@ -110,7 +110,8 @@ class RetryMiddleware
         $result,
         $error,
         $extraConfig = []
-    ) {
+    ): bool
+    {
         $errorCodes = self::$retryCodes;
         if (!empty($extraConfig['error_codes'])
             && is_array($extraConfig['error_codes'])

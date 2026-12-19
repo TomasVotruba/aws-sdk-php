@@ -215,7 +215,7 @@ function copyDirectory($src, $dst) {
     closedir($dir);
 }
 
-function deleteDirectory($dir) {
+function deleteDirectory($dir): bool {
     if (!is_dir($dir)) {
         return false;
     }

@@ -342,7 +342,7 @@ trait S3ClientTrait
         }
     }
 
-    private function useDeleteMarkers($exception)
+    private function useDeleteMarkers($exception): bool
     {
         $response = $exception->getResponse();
         return !empty($response)

@@ -1446,7 +1446,7 @@ EOT;
         }
     }
 
-    private static function isValidService($service)
+    private static function isValidService($service): bool
     {
         if (is_null($service)) {
             return false;
@@ -1455,7 +1455,7 @@ EOT;
         return isset($services[$service]);
     }
 
-    private static function isValidApiVersion($service, $apiVersion)
+    private static function isValidApiVersion($service, $apiVersion): bool
     {
         if (is_null($apiVersion)) {
             return false;

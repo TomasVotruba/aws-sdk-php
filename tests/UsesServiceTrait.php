@@ -86,7 +86,7 @@ trait UsesServiceTrait
         return $client;
     }
 
-    private function mockQueueEmpty()
+    private function mockQueueEmpty(): bool
     {
         return 0 === count($this->_mock_handler);
     }

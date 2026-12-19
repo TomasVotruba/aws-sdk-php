@@ -229,7 +229,7 @@ EOT;
         $this->replaceInner('index', $quickLinks, ':quickLinks:');
     }
 
-    private function updateIssues()
+    private function updateIssues(): bool
     {
         $text = '';
         foreach ($this->issues as $level => $levelIssues) {
@@ -357,7 +357,7 @@ EOT;
         return $html;
     }
 
-    private function writeThemeFile($name, $contents)
+    private function writeThemeFile($name, $contents): bool
     {
         $name = str_replace('.html', '', $name);
         $name .= '.html';
@@ -782,7 +782,7 @@ EOHTML;
         }, $functions);
     }
 
-    private function filterVisible(ReflectionBase $reflected)
+    private function filterVisible(ReflectionBase $reflected): bool
     {
         $annotations = $reflected->getAnnotations();
 

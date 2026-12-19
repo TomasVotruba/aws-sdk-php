@@ -129,7 +129,7 @@ class ObjectUploader implements PromisorInterface
      *
      * @return bool
      */
-    private function requiresMultipart(StreamInterface &$body, $threshold)
+    private function requiresMultipart(StreamInterface &$body, $threshold): bool
     {
         // If body size known, compare to threshold to determine if Multipart.
         if ($body->getSize() !== null) {

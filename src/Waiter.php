@@ -188,7 +188,7 @@ class Waiter implements PromisorInterface
      *
      * @return bool
      */
-    private function matchesPath($result, array $acceptor)
+    private function matchesPath($result, array $acceptor): bool
     {
         return $result instanceof ResultInterface
             && $acceptor['expected'] === $result->search($acceptor['argument']);
@@ -227,7 +227,7 @@ class Waiter implements PromisorInterface
      *
      * @return bool
      */
-    private function matchesPathAny($result, array $acceptor)
+    private function matchesPathAny($result, array $acceptor): bool
     {
         if (!($result instanceof ResultInterface)) {
             return false;
@@ -248,7 +248,7 @@ class Waiter implements PromisorInterface
      *
      * @return bool
      */
-    private function matchesStatus($result, array $acceptor)
+    private function matchesStatus($result, array $acceptor): bool
     {
         if ($result instanceof ResultInterface) {
             return $acceptor['expected'] == $result['@metadata']['statusCode'];
@@ -267,7 +267,7 @@ class Waiter implements PromisorInterface
      *
      * @return bool
      */
-    private function matchesError($result, array $acceptor)
+    private function matchesError($result, array $acceptor): bool
     {
         // If expected is true then the $result should be an instance of
         // AwsException, otherwise it should not.

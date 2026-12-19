@@ -218,7 +218,7 @@ class MultiRegionClient implements AwsClientInterface
         $this->customHandler = $handler;
     }
 
-    private function isUseCustomHandler()
+    private function isUseCustomHandler(): bool
     {
         return isset($this->customHandler);
     }

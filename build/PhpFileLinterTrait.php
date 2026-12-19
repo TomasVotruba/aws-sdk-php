@@ -33,7 +33,7 @@ trait PhpFileLinterTrait
      *
      * @return bool
      */
-    private function commandLineLint($path)
+    private function commandLineLint($path): bool
     {
         list($output, $exitCode) = [[], 1];
         exec("php -l $path", $output, $exitCode);

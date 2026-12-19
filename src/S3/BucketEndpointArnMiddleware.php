@@ -349,7 +349,7 @@ class BucketEndpointArnMiddleware
      * @param $region
      * @return bool
      */
-    private function isGlobal($region)
+    private function isGlobal($region): bool
     {
         return $region == 's3-external-1' || $region == 'aws-global';
     }

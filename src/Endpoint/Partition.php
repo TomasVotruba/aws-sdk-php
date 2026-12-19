@@ -82,7 +82,7 @@ final class Partition implements ArrayAccess, PartitionInterface
         return $this->data['dnsSuffix'];
     }
 
-    public function isRegionMatch($region, $service)
+    public function isRegionMatch($region, $service): bool
     {
         if (isset($this->data['regions'][$region])
             || isset($this->data['services'][$service]['endpoints'][$region])
@@ -208,7 +208,7 @@ final class Partition implements ArrayAccess, PartitionInterface
         return $region;
     }
 
-    private function isServicePartitionGlobal($service)
+    private function isServicePartitionGlobal($service): bool
     {
         return isset($this->data['services'][$service]['isRegionalized'])
             && false === $this->data['services'][$service]['isRegionalized']
@@ -224,7 +224,7 @@ final class Partition implements ArrayAccess, PartitionInterface
      * @param array $options
      * @return bool
      */
-    private function isStsLegacyEndpointUsed($service, $region, $options)
+    private function isStsLegacyEndpointUsed($service, $region, $options): bool
     {
         return $service === 'sts'
             && in_array($region, $this->stsLegacyGlobalRegions)
@@ -244,7 +244,7 @@ final class Partition implements ArrayAccess, PartitionInterface
      * @param array $options
      * @return bool
      */
-    private function isS3LegacyEndpointUsed($service, $region, $options)
+    private function isS3LegacyEndpointUsed($service, $region, $options): bool
     {
         return $service === 's3'
             && $region === 'us-east-1'
@@ -273,7 +273,7 @@ final class Partition implements ArrayAccess, PartitionInterface
      * @param $region
      * @return bool
      */
-    private function isFipsEndpointUsed($region)
+    private function isFipsEndpointUsed($region): bool
     {
         return strpos($region, "fips") !== false;
     }

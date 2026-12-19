@@ -60,7 +60,7 @@ class CodeSnippetGenerator
             : $this->generateOutput($operation, $params, $comments);
     }
 
-    private static function isTraversableShapeValue($value) {
+    private static function isTraversableShapeValue($value): bool {
         return is_array($value) || $value instanceof \Traversable;
     }
 

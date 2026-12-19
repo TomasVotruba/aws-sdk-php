@@ -278,7 +278,7 @@ class PerformanceContext implements Context, SnippetAcceptingContext
         return (int) shell_exec('lsof -p ' . getmypid() . ' | wc -l');
     }
 
-    private static function isRunningOnWindows()
+    private static function isRunningOnWindows(): bool
     {
         return 'WIN' === strtoupper(substr(PHP_OS, 0, 3));
     }

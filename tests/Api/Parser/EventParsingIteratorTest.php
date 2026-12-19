@@ -164,7 +164,7 @@ class EventParsingIteratorTest extends TestCase
      *
      * @return bool true if matches type otherwise false.
      */
-    private function shapeTypeMatchesValue($shapeType, $value)
+    private function shapeTypeMatchesValue($shapeType, $value): bool
     {
         switch ($shapeType) {
             case 'boolean':

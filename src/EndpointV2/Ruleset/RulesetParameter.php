@@ -145,7 +145,7 @@ class RulesetParameter
         }
     }
 
-    private function isValidType($type)
+    private function isValidType($type): bool
     {
         return isset(self::$typeMap[$type]);
     }
