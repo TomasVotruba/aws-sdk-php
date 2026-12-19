@@ -325,7 +325,7 @@ class ClientSideMonitoringContext
         );
     }
 
-    private function generateResponse($attemptResponse, $command): AwsException|ConfigurationException|Result
+    private function generateResponse($attemptResponse, Command $command): AwsException|ConfigurationException|Result
     {
         $transferStats = [
             'total_time' => !empty($attemptResponse['totalTime'])

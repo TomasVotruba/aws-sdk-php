@@ -106,7 +106,7 @@ class RequestCompressionMiddleware
 
     private function shouldCompressRequestBody(
         $compressionInfo,
-        $command,
+        CommandInterface $command,
         $operation,
         $request
     ): bool

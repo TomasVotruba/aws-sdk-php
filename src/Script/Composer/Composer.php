@@ -79,7 +79,7 @@ class Composer
     }
 
     private static function removeServiceDirs(
-        $event,
+        Event $event,
         $filesystem,
         $serviceMapping,
         $listedServices,

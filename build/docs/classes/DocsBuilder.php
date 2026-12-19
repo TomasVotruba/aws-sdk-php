@@ -1176,7 +1176,7 @@ EOT;
             . ' whose members are all valid documents';
     }
 
-    private function getPrimitivePhpType($member)
+    private function getPrimitivePhpType(AbstractModel $member)
     {
         switch ($member['type']) {
             case 'long': return 'long (int|float)';
