@@ -2925,9 +2925,7 @@ EOF
             }, $expectations),
             function (string $operation, ?array $body): StreamInterface {
                 $template = self::$s3BodyTemplates[$operation] ?? "";
-                if ($body === null) {
-                    $body = [];
-                }
+                $body ??= [];
 
                 foreach ($body as $key => $value) {
                     $template = str_replace("{{$key}}", $value, $template);
@@ -3125,9 +3123,7 @@ EOF
             }, $expectations),
             function (string $operation, ?array $body): StreamInterface {
                 $template = self::$s3BodyTemplates[$operation] ?? "";
-                if ($body === null) {
-                    $body = [];
-                }
+                $body ??= [];
 
                 foreach ($body as $key => $value) {
                     $template = str_replace("{{$key}}", $value, $template);

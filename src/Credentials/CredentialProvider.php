@@ -1572,10 +1572,8 @@ class CredentialProvider
      */
     public static function getCredentialsFileName($filename): string
     {
-        if (!isset($filename)) {
-            $filename = getenv(self::ENV_SHARED_CREDENTIALS_FILE) ?:
-                (self::getHomeDir() . '/.aws/credentials');
-        }
+        $filename ??= getenv(self::ENV_SHARED_CREDENTIALS_FILE) ?:
+            (self::getHomeDir() . '/.aws/credentials');
 
         return $filename;
     }

@@ -145,9 +145,7 @@ class TokenProvider
 
             // Create the initial promise that will be used as the cached value
             // until it expires.
-            if (null === $result) {
-                $result = $provider();
-            }
+            $result ??= $provider();
 
             // Return a token that could expire and refresh when needed.
             return $result
@@ -233,9 +231,7 @@ class TokenProvider
             foreach ($configProfileData as $name => $profile) {
                 // standardize config profile names
                 $name = str_replace('profile ', '', $name);
-                if (!isset($profiles[$name])) {
-                    $profiles[$name] = $profile;
-                }
+                $profiles[$name] ??= $profile;
             }
         }
 
