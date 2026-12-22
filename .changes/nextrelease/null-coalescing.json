@@ -1,0 +1,7 @@
+[
+    {
+        "type": "enhancement",
+        "category": "",
+        "description": "Uses null coalescing operators in place of isset and null checks."
+    }
+]
