@@ -37,11 +37,7 @@ class RulesetEndpoint
      */
     public function getProperty($property)
     {
-        if (isset($this->properties[$property])) {
-            return $this->properties[$property];
-        }
-
-        return null;
+        return $this->properties[$property] ?? null;
     }
 
     /**

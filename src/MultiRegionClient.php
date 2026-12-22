@@ -186,11 +186,7 @@ class MultiRegionClient implements AwsClientInterface
             return $this->config;
         }
 
-        if (isset($this->config[$option])) {
-            return $this->config[$option];
-        }
-
-        return $this->getClientFromPool()->getConfig($option);
+        return $this->config[$option] ?? $this->getClientFromPool()->getConfig($option);
     }
 
     public function getCredentials()

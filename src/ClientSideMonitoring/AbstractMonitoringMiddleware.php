@@ -39,10 +39,7 @@ abstract class AbstractMonitoringMiddleware
 
     protected static function getResultHeader(ResultInterface $result, $headerName)
     {
-        if (isset($result['@metadata']['headers'][$headerName])) {
-            return $result['@metadata']['headers'][$headerName];
-        }
-        return null;
+        return $result['@metadata']['headers'][$headerName] ?? null;
     }
 
     protected static function getExceptionHeader(\Exception $e, $headerName)

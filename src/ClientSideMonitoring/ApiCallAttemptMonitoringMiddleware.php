@@ -177,10 +177,7 @@ class ApiCallAttemptMonitoringMiddleware extends AbstractMonitoringMiddleware
 
     private static function getAwsExceptionDestinationIp(AwsException $e) {
         $attempt = $e->getTransferInfo();
-        if (isset($attempt['primary_ip'])) {
-            return $attempt['primary_ip'];
-        }
-        return null;
+        return $attempt['primary_ip'] ?? null;
     }
 
     private static function getAwsExceptionDnsLatency(AwsException $e) {

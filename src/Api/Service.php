@@ -340,11 +340,7 @@ class Service extends AbstractModel
             return $this['metadata'];
         }
 
-        if (isset($this->definition['metadata'][$key])) {
-            return $this->definition['metadata'][$key];
-        }
-
-        return null;
+        return $this->definition['metadata'][$key] ?? null;
     }
 
     /**

@@ -42,10 +42,7 @@ trait EndpointRegionHelperTrait
     ) {
         $partition = $provider->getPartition($region, $service);
         $data = $partition->toArray();
-        if (isset($data['services'][$service]['endpoints'][$region]['credentialScope']['region'])) {
-            return $data['services'][$service]['endpoints'][$region]['credentialScope']['region'];
-        }
-        return $region;
+        return $data['services'][$service]['endpoints'][$region]['credentialScope']['region'] ?? $region;
     }
 
     private function isMatchingSigningRegion(
