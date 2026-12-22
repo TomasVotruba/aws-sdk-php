@@ -157,7 +157,7 @@ trait DecryptionTrait
                     $cek,
                     $cipherOptions['Iv'],
                     $cipherOptions['Tag'],
-                    $cipherOptions['Aad'] = $cipherOptions['Aad'] ?? '',
+                    $cipherOptions['Aad'] ??= '',
                     $cipherOptions['TagLength'] ?: null,
                     $cipherOptions['KeySize']
                 );
