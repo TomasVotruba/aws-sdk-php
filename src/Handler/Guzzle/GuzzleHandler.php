@@ -62,9 +62,7 @@ class GuzzleHandler
             $fn = $options['http_stats_receiver'];
             unset($options['http_stats_receiver']);
 
-            $prev = isset($options['on_stats'])
-                ? $options['on_stats']
-                : null;
+            $prev = $options['on_stats'] ?? null;
 
             $options['on_stats'] = static function (
                 TransferStats $stats
