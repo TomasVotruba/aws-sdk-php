@@ -35,22 +35,22 @@ class S3EncryptionClientTest extends TestCase
     use UsesServiceTrait;
     use MetricsBuilderTestTrait;
 
-    protected function getS3Client()
+    protected static function getS3Client()
     {
         static $client = null;
 
         if (!$client) {
-            $client = $this->getTestClient('S3');
+            $client = (new self(__FUNCTION__))->getTestClient('S3');
         }
         return $client;
     }
 
-    protected function getKmsClient()
+    protected static function getKmsClient()
     {
         static $client = null;
 
         if (!$client) {
-            $client = $this->getTestClient('Kms');
+            $client = (new self(__FUNCTION__))->getTestClient('Kms');
         }
         return $client;
     }
