@@ -915,8 +915,6 @@ class StreamWrapper
      * Determine the most appropriate ACL based on a file mode.
      *
      * @param int $mode File mode
-     *
-     * @return string
      */
     private function determineAcl($mode): string
     {
@@ -929,8 +927,6 @@ class StreamWrapper
 
     /**
      * Gets a URL stat template with default values
-     *
-     * @return array
      */
     private function getStatTemplate(): array
     {
