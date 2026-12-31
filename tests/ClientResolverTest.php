@@ -30,6 +30,7 @@ use GuzzleHttp\Promise\PromiseInterface;
 #[CoversClass(ClientResolver::class)]
 class ClientResolverTest extends TestCase
 {
+    use ReadsPropertyValueTrait;
     use UsesServiceTrait;
 
     public function testEnsuresRequiredArgumentsAreProvided()
@@ -1755,7 +1756,7 @@ EOF;
         ];
 
         foreach ($cases as $key => $case) {
-            yield $key => $case;
+            yield $key => array_values($case);
         }
     }
 }

@@ -9,6 +9,7 @@ use Aws\Api\Parser\XmlParser;
 use Aws\Api\Serializer;
 use Aws\Api\Service;
 use Aws\Api\StructureShape;
+use Aws\Test\ReadsPropertyValueTrait;
 use Aws\Test\TestServiceTrait;
 use Aws\Test\UsesServiceTrait;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
@@ -18,6 +19,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(Service::class)]
 class ServiceTest extends TestCase
 {
+    use ReadsPropertyValueTrait;
     use UsesServiceTrait;
     use TestServiceTrait;
 

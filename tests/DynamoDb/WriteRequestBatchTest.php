@@ -6,6 +6,7 @@ use Aws\Exception\AwsException;
 use Aws\MockHandler;
 use Aws\Result;
 use Aws\DynamoDb\WriteRequestBatch;
+use Aws\Test\ReadsPropertyValueTrait;
 use Aws\Test\UsesServiceTrait;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -14,6 +15,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(WriteRequestBatch::class)]
 class WriteRequestBatchTest extends TestCase
 {
+    use ReadsPropertyValueTrait;
     use UsesServiceTrait;
 
     public function testInstantiateWriteRequestBatch()

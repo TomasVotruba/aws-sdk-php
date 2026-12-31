@@ -7,6 +7,7 @@ use Aws\Exception\MultipartUploadException;
 use Aws\Multipart\AbstractUploader;
 use Aws\Multipart\UploadState;
 use Aws\Result;
+use Aws\Test\ReadsPropertyValueTrait;
 use Aws\Test\UsesServiceTrait;
 use GuzzleHttp\Psr7;
 use Psr\Http\Message\StreamInterface;
@@ -17,6 +18,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(AbstractUploader::class)]
 class AbstractUploaderTest extends TestCase
 {
+    use ReadsPropertyValueTrait;
     use UsesServiceTrait;
 
     private function getUploaderWithState($status, array $results = [], $source = null)

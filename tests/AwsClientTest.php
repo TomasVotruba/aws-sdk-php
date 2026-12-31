@@ -38,6 +38,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 #[CoversClass(AwsClient::class)]
 class AwsClientTest extends TestCase
 {
+    use ReadsPropertyValueTrait;
     use UsesServiceTrait;
     use TestServiceTrait;
     use MetricsBuilderTestTrait;
@@ -392,7 +393,7 @@ class AwsClientTest extends TestCase
     {
         return [
             'unsigned_payload' => [
-                'service_definition' => [
+                'serviceDefinition' => [
                     'metadata' => [
                         'signatureVersion' => 'v4',
                     ],
@@ -403,14 +404,14 @@ class AwsClientTest extends TestCase
                         ],
                     ],
                 ],
-                'client_arguments' => [],
-                'expected_headers' => ['Authorization','X-Amz-Content-Sha256', 'X-Amz-Date'],
-                'expected_header_values' => [
+                'clientArguments' => [],
+                'expectedHeaders' => ['Authorization','X-Amz-Content-Sha256', 'X-Amz-Date'],
+                'expectedHeaderValues' => [
                     ['header' => 'X-Amz-Content-Sha256', 'value' => 'UNSIGNED-PAYLOAD']
                 ]
             ],
             'bearer_token' => [
-                'service_definition' => [
+                'serviceDefinition' => [
                     'metadata' => [
                         'signatureVersion' => 'v4',
                     ],
@@ -421,11 +422,11 @@ class AwsClientTest extends TestCase
                         ],
                     ],
                 ],
-                'client_arguments' => [
+                'clientArguments' => [
                     'token' => new Token('foo', time() + 1000)
                 ],
-                'expected_headers' => ['Authorization'],
-                'expected_header_values' => [
+                'expectedHeaders' => ['Authorization'],
+                'expectedHeaderValues' => [
                     ['header' => 'Authorization', 'value' => 'Bearer foo']
                 ]
             ]
@@ -1097,7 +1098,7 @@ EOT
                         'StreamShape' => ['type' => 'structure']
                     ]
                 ],
-                'present' => true
+                'isFlagPresent' => true
             ],
             'service_with_flag_no_present' => [
                 'definition' => [
@@ -1136,7 +1137,7 @@ EOT
                         'NoStreamShape' => ['type' => 'structure']
                     ]
                 ],
-                'present' => false
+                'isFlagPresent' => false
             ]
         ];
     }

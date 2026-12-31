@@ -3,6 +3,7 @@ namespace Aws\Test\Signature;
 
 use Aws\Credentials\Credentials;
 use Aws\Signature\SignatureV4;
+use Aws\Test\ReadsPropertyValueTrait;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use GuzzleHttp\Psr7;
 use GuzzleHttp\Psr7\Request;
@@ -15,6 +16,8 @@ require_once __DIR__ . '/sig_hack.php';
 #[CoversClass(SignatureV4::class)]
 class SignatureV4Test extends TestCase
 {
+    use ReadsPropertyValueTrait;
+
     const DEFAULT_KEY = 'AKIDEXAMPLE';
     const DEFAULT_SECRET = 'wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY';
     const DEFAULT_DATETIME = 'Mon, 09 Sep 2011 23:36:00 GMT';

@@ -8,6 +8,7 @@ use Aws\Result;
 use Aws\DynamoDb\SessionConnectionInterface;
 use Aws\DynamoDb\SessionHandler;
 use Aws\DynamoDb\StandardSessionConnection;
+use Aws\Test\ReadsPropertyValueTrait;
 use Aws\Test\UsesServiceTrait;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -16,6 +17,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 #[CoversClass(SessionHandler::class)]
 class SessionHandlerTest extends TestCase
 {
+    use ReadsPropertyValueTrait;
     use UsesServiceTrait;
 
     public function testCanCreateSessionHandler()

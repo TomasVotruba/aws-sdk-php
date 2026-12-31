@@ -8,6 +8,7 @@ use Aws\LruArrayCache;
 use Aws\ResultInterface;
 use Aws\S3\S3ClientInterface;
 use Aws\S3\S3MultiRegionClient;
+use Aws\Test\ReadsPropertyValueTrait;
 use Aws\Test\TestsUtility;
 use Aws\Test\UsesServiceTrait;
 use GuzzleHttp\Exception\RequestException;
@@ -24,6 +25,7 @@ use GuzzleHttp\Promise\PromiseInterface;
 #[CoversClass(S3MultiRegionClient::class)]
 class S3MultiRegionClientTest extends TestCase
 {
+    use ReadsPropertyValueTrait;
     use UsesServiceTrait;
 
     public function testWillRecoverFromPermanentRedirect()

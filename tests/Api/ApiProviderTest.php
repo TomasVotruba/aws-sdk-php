@@ -3,12 +3,15 @@ namespace Aws\Test\Api;
 
 use Aws\Api\ApiProvider;
 use Aws\Exception\UnresolvedApiException;
+use Aws\Test\ReadsPropertyValueTrait;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 #[CoversClass(ApiProvider::class)]
 class ApiProviderTest extends TestCase
 {
+    use ReadsPropertyValueTrait;
+
     /**
      * @return ApiProvider;
      */

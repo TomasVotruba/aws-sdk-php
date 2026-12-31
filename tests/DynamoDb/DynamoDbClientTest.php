@@ -8,6 +8,7 @@ use Aws\DynamoDb\LockingSessionConnection;
 use Aws\Exception\AwsException;
 use Aws\MockHandler;
 use Aws\Result;
+use Aws\Test\ReadsPropertyValueTrait;
 use Aws\Test\UsesServiceTrait;
 use GuzzleHttp\Promise\RejectedPromise;
 use GuzzleHttp\Psr7\Response;
@@ -19,6 +20,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(DynamoDbClient::class)]
 class DynamoDbClientTest extends TestCase
 {
+    use ReadsPropertyValueTrait;
     use UsesServiceTrait;
 
     public function testRegisterSessionHandlerReturnsHandler()

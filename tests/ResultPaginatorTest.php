@@ -20,6 +20,7 @@ use GuzzleHttp\Promise\PromiseInterface;
 #[CoversClass(ResultPaginator::class)]
 class ResultPaginatorTest extends TestCase
 {
+    use ReadsPropertyValueTrait;
     use UsesServiceTrait;
     use MetricsBuilderTestTrait;
 

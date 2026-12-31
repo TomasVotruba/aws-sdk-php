@@ -22,6 +22,7 @@ use Aws\Sts\StsClient;
 use Aws\Sts\Exception\StsException;
 use Aws\Token\SsoTokenProvider;
 use Aws\Test\Credentials\Utils\ScriptedSourceClosure;
+use Aws\Test\ReadsPropertyValueTrait;
 use Aws\Test\UsesServiceTrait;
 use GuzzleHttp\Promise;
 use GuzzleHttp\Promise\Create;
@@ -39,6 +40,7 @@ require_once __DIR__ . '/Utils/CredentialsClockOverride.php';
 #[CoversClass(CredentialProvider::class)]
 class CredentialProviderTest extends TestCase
 {
+    use ReadsPropertyValueTrait;
     use UsesServiceTrait;
 
     /** @var array<string, string|false> */
