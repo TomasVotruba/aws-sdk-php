@@ -520,7 +520,7 @@ class StreamWrapper
             : $result;
     }
 
-    private function formatKey($key)
+    private function formatKey($key): string
     {
         $protocol = explode('://', $this->openedPath)[0];
         return "{$protocol}://{$this->openedBucket}/{$key}";
@@ -614,7 +614,7 @@ class StreamWrapper
      * Validates the provided stream arguments for fopen and returns an array
      * of errors.
      */
-    private function validate($path, $mode)
+    private function validate($path, $mode): array
     {
         $errors = [];
 
@@ -701,7 +701,7 @@ class StreamWrapper
         return $client;
     }
 
-    private function getBucketKey($path)
+    private function getBucketKey($path): array
     {
         // Remove the protocol
         $parts = explode('://', $path, 2);
@@ -728,7 +728,7 @@ class StreamWrapper
         return $this->getBucketKey($path) + $params;
     }
 
-    private function openReadStream()
+    private function openReadStream(): bool
     {
         $client = $this->getClient();
         $command = $client->getCommand('GetObject', $this->getOptions(true));
@@ -745,7 +745,7 @@ class StreamWrapper
         return true;
     }
 
-    private function openWriteStream()
+    private function openWriteStream(): bool
     {
         $this->body = new Stream(fopen('php://temp', 'r+'));
         return true;
@@ -918,7 +918,7 @@ class StreamWrapper
      *
      * @return string
      */
-    private function determineAcl($mode)
+    private function determineAcl($mode): string
     {
         switch (substr(decoct($mode), 0, 1)) {
             case '7': return 'public-read';
@@ -932,7 +932,7 @@ class StreamWrapper
      *
      * @return array
      */
-    private function getStatTemplate()
+    private function getStatTemplate(): array
     {
         return [
             0  => 0,  'dev'     => 0,
